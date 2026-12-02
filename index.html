@@ -1,0 +1,2952 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mancing Mania POV - 5 Stage Nusantara</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #050811;
+            font-family: 'Inter', sans-serif;
+            color: #f1f5f9;
+        }
+        .font-pixel {
+            font-family: 'Press Start 2P', monospace;
+        }
+        .crt-scanlines {
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.16) 50%);
+            background-size: 100% 4px;
+            pointer-events: none;
+        }
+        @keyframes shakeHeavy {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(-2px, 1px) rotate(-0.25deg); }
+            50% { transform: translate(2px, -1.5px) rotate(0.25deg); }
+            75% { transform: translate(-1.5px, -1px) rotate(-0.15deg); }
+        }
+        .shake-heavy {
+            animation: shakeHeavy 0.24s infinite;
+        }
+        @keyframes shakeLight {
+            0%, 100% { transform: translate(0, 0); }
+            25% { transform: translate(-1px, 0.8px); }
+            50% { transform: translate(1px, -0.8px); }
+            75% { transform: translate(-0.8px, -0.5px); }
+        }
+        .shake-light {
+            animation: shakeLight 0.2s infinite;
+        }
+        .btn-arcade {
+            transition: transform 0.06s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.06s ease;
+        }
+        .btn-arcade:active, .btn-arcade.pressed {
+            transform: translateY(5px) scale(0.97);
+        }
+        @keyframes strikePulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 28px rgba(239, 68, 68, 0.75), 0 8px 0 #7f1d1d; }
+            50% { transform: scale(1.06); box-shadow: 0 0 48px rgba(250, 204, 21, 0.95), 0 8px 0 #7f1d1d; }
+        }
+        .animate-strike {
+            animation: strikePulse 0.42s infinite ease-in-out;
+        }
+        @keyframes trophyBob {
+            0%, 100% { transform: translateY(0) rotate(-2deg); }
+            50% { transform: translateY(-7px) rotate(2deg); }
+        }
+        .animate-trophy {
+            animation: trophyBob 2.3s infinite ease-in-out;
+        }
+        @keyframes bossAuraPulse {
+            0%, 100% { box-shadow: 0 0 22px rgba(244, 63, 94, 0.55), inset 0 0 18px rgba(251, 191, 36, 0.35); border-color: rgba(251, 113, 133, 0.9); }
+            50% { box-shadow: 0 0 42px rgba(236, 72, 153, 0.9), inset 0 0 28px rgba(253, 224, 71, 0.55); border-color: rgba(253, 224, 71, 0.95); }
+        }
+        .boss-aura-box {
+            animation: bossAuraPulse 1.2s infinite ease-in-out;
+        }
+        @keyframes fishFloat {
+            0%, 100% { transform: translateY(0px) rotate(-2deg); }
+            50% { transform: translateY(-10px) rotate(2.5deg); }
+        }
+        .animate-fish-float {
+            animation: fishFloat 2.8s infinite ease-in-out;
+        }
+        @keyframes hookSwing {
+            0%, 100% { transform: rotate(-4deg); }
+            50% { transform: rotate(5deg); }
+        }
+        .animate-hook-swing {
+            transform-origin: top center;
+            animation: hookSwing 3.2s infinite ease-in-out;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="relative w-full h-full">
+    <!-- Halaman Pembuka / Title Screen: KEPANCING -->
+    <div id="start-screen" class="fixed inset-0 z-50 bg-gradient-to-b from-sky-950 via-slate-950 to-emerald-950 flex flex-col items-center justify-center p-5 text-center overflow-hidden">
+        <!-- Latar gelembung air & cahaya halus -->
+        <div class="absolute inset-0 pointer-events-none overflow-hidden">
+            <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[520px] h-[520px] rounded-full bg-sky-500/15 blur-3xl"></div>
+            <div class="absolute bottom-0 left-0 right-0 h-44 bg-gradient-to-t from-emerald-950/90 to-transparent"></div>
+        </div>
+
+        <div class="relative z-10 w-full max-w-md flex flex-col items-center">
+            <!-- Badge Edisi Nusantara -->
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/15 border border-sky-400/40 text-sky-300 text-[11px] font-extrabold tracking-widest uppercase mb-4 shadow-lg">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                <span>5 Stage Perairan Nusantara</span>
+            </div>
+
+            <!-- Ilustrasi SVG Ikan & Kail Terpancing -->
+            <div class="relative w-56 h-44 sm:w-64 sm:h-48 my-1 flex items-center justify-center">
+                <!-- Tali pancing & kail dari atas -->
+                <svg class="w-full h-full overflow-visible drop-shadow-[0_14px_24px_rgba(14,165,233,0.35)]" viewBox="0 0 260 200" fill="none">
+                    <!-- Tali senar -->
+                    <g class="animate-hook-swing">
+                        <line x1="158" y1="-20" x2="158" y2="74" stroke="#e2e8f0" stroke-width="2.5" stroke-dasharray="4 3"/>
+                        <!-- Pelampung merah putih -->
+                        <ellipse cx="158" cy="44" rx="7" ry="12" fill="#ef4444"/>
+                        <path d="M151 44 A7 12 0 0 0 165 44 Z" fill="#f8fafc"/>
+                        <!-- Mata kail -->
+                        <path d="M158 74 L158 92 C158 101 146 101 146 92 L146 87" stroke="#fbbf24" stroke-width="3.2" stroke-linecap="round"/>
+                        <polygon points="146,84 142,90 150,90" fill="#fbbf24"/>
+                    </g>
+
+                    <!-- Cipratan air -->
+                    <circle cx="72" cy="146" r="4" fill="#7dd3fc" opacity="0.7"/>
+                    <circle cx="195" cy="142" r="5" fill="#bae6fd" opacity="0.75"/>
+                    <circle cx="184" cy="156" r="3" fill="#38bdf8" opacity="0.8"/>
+
+                    <!-- Maskot Ikan Utama -->
+                    <g class="animate-fish-float">
+                        <!-- Ekor Ikan -->
+                        <path d="M74 114 L34 86 L48 114 L34 142 Z" fill="url(#tailGrad)"/>
+                        <!-- Sirip Atas -->
+                        <path d="M105 82 L126 56 L146 84 Z" fill="#f59e0b"/>
+                        <!-- Sirip Bawah -->
+                        <path d="M108 144 L124 164 L138 143 Z" fill="#d97706"/>
+                        <!-- Badan Ikan -->
+                        <ellipse cx="124" cy="114" rx="56" ry="34" fill="url(#fishBodyGrad)" stroke="#fef08a" stroke-width="2.5"/>
+                        <!-- Garis Insang & Sisik -->
+                        <path d="M148 92 C140 105 140 123 148 136" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M102 104 Q110 114 102 124" stroke="#fef3c7" stroke-width="2.2" stroke-linecap="round" opacity="0.65"/>
+                        <path d="M116 98 Q124 114 116 130" stroke="#fef3c7" stroke-width="2.2" stroke-linecap="round" opacity="0.65"/>
+                        <!-- Sirip Samping -->
+                        <path d="M126 118 L108 130 L122 134 Z" fill="#fde047"/>
+                        <!-- Mata Ikan Terkejut -->
+                        <circle cx="158" cy="105" r="9.5" fill="#ffffff"/>
+                        <circle cx="160" cy="105" r="5" fill="#0f172a"/>
+                        <circle cx="162" cy="103" r="1.8" fill="#ffffff"/>
+                        <!-- Mulut Ikan Menganga ke arah kail -->
+                        <ellipse cx="176" cy="117" rx="6" ry="8" fill="#9f1239" stroke="#fda4af" stroke-width="1.8"/>
+                    </g>
+
+                    <!-- Gelombang air bawah -->
+                    <path d="M24 166 Q65 156 105 166 T185 166 T238 166" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round" opacity="0.85"/>
+                    <path d="M44 178 Q85 170 125 178 T216 178" stroke="#7dd3fc" stroke-width="2.5" stroke-linecap="round" opacity="0.55"/>
+
+                    <defs>
+                        <linearGradient id="fishBodyGrad" x1="124" y1="80" x2="124" y2="148" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#f97316"/>
+                            <stop offset="55%" stop-color="#fbbf24"/>
+                            <stop offset="100%" stop-color="#fef08a"/>
+                        </linearGradient>
+                        <linearGradient id="tailGrad" x1="34" y1="86" x2="74" y2="142" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#ea580c"/>
+                            <stop offset="100%" stop-color="#facc15"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+
+            <!-- Judul Besar Game: KEPANCING -->
+            <h1 class="font-pixel text-3xl sm:text-5xl tracking-wider text-transparent bg-clip-text bg-gradient-to-b from-amber-200 via-yellow-400 to-orange-500 drop-shadow-[0_6px_0_rgba(120,53,15,0.95)] mt-1">
+                KEPANCING
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-300 font-medium mt-3 max-w-xs leading-relaxed">
+                Mulutmu cerminan tingkahmu. KEPANCING dikit keluar sifat asli ,tapi ini tentang pancing
+            </p>
+
+            <!-- Tombol Mulai -->
+            <button id="btn-start-game" class="btn-arcade mt-7 w-full max-w-xs py-4 sm:py-5 px-8 rounded-3xl bg-gradient-to-b from-emerald-400 via-emerald-500 to-teal-700 hover:from-emerald-300 hover:to-teal-600 text-slate-950 font-pixel text-base sm:text-lg tracking-wider uppercase shadow-[0_7px_0_#064e3b,0_0_30px_rgba(52,211,153,0.45)] border-2 border-emerald-200 flex items-center justify-center gap-3 cursor-pointer">
+                <svg class="w-6 h-6 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z"/>
+                </svg>
+                <span>MULAI</span>
+            </button>
+
+            <p class="text-[11px] text-slate-400 mt-4 font-semibold">
+                42 Spesies Unik • 5 Lokasi Ikonik • Toko Joran &amp; Umpan
+            </p>
+        </div>
+    </div>
+
+    <div id="game-wrapper" class="relative w-full h-full overflow-hidden">
+        <!-- Main Interactive POV Canvas -->
+        <canvas id="povCanvas" class="block w-full h-full"></canvas>
+        <div class="crt-scanlines fixed inset-0 z-10"></div>
+
+        <!-- Top HUD Bar -->
+        <header class="fixed top-0 left-0 right-0 z-20 p-2.5 sm:p-4 flex flex-col gap-2 pointer-events-none">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+                <!-- Left: Currency, Catch Count & Active Gear -->
+                <div class="pointer-events-auto flex flex-col gap-1.5">
+                    <div class="flex items-center gap-2.5 bg-slate-950/85 backdrop-blur-md border border-slate-700/75 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-2xl shadow-xl">
+                        <div class="flex items-center gap-2 pr-2.5 border-r border-slate-800">
+                            <div class="w-6 h-6 rounded-full bg-amber-400/20 border border-amber-400 flex items-center justify-center text-amber-300 font-black text-xs">$</div>
+                            <div>
+                                <p id="hud-coin-label" class="text-[9px] uppercase tracking-wider text-amber-400/90 font-bold">Koin Got</p>
+                                <p id="hud-coins" class="text-sm sm:text-base font-black text-amber-300 leading-tight">0</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></div>
+                            <div>
+                                <p class="text-[9px] uppercase tracking-wider text-slate-400 font-semibold">Total Ikan</p>
+                                <p id="hud-total-caught" class="text-sm sm:text-base font-black text-white leading-tight">0 Ekor</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-1.5 bg-slate-950/80 backdrop-blur-md border border-slate-800/80 px-2.5 py-1 rounded-xl text-[10px] sm:text-xs text-slate-300 shadow-md w-fit">
+                        <span id="hud-rod-name" class="font-bold text-sky-300">Ranting Kawat</span>
+                        <span class="text-slate-600">•</span>
+                        <span id="hud-bait-name" class="font-semibold text-emerald-300">Remah Roti</span>
+                    </div>
+                </div>
+
+                <!-- Right: Toko, Ember & Mute -->
+                <div class="pointer-events-auto flex items-center gap-1.5 sm:gap-2">
+                    <button id="btn-open-shop" class="btn-arcade flex items-center gap-1.5 bg-amber-500/20 hover:bg-amber-500/30 backdrop-blur-md border border-amber-400/65 px-3 py-2 sm:py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold text-amber-200 shadow-xl cursor-pointer">
+                        <svg class="w-4 h-4 text-amber-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                        </svg>
+                        <span>Toko</span>
+                    </button>
+
+                    <button id="btn-open-bucket" class="btn-arcade flex items-center gap-1.5 bg-slate-900/85 hover:bg-slate-800 backdrop-blur-md border border-slate-700/80 px-3 py-2 sm:py-2.5 rounded-2xl text-xs sm:text-sm font-bold text-sky-300 shadow-xl cursor-pointer">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+                        </svg>
+                        <span>Ember (<span id="hud-species-count">0</span>/<span id="hud-species-total">9</span>)</span>
+                    </button>
+
+                    <button id="btn-toggle-sound" aria-label="Suara" class="btn-arcade bg-slate-900/85 hover:bg-slate-800 backdrop-blur-md border border-slate-700/80 p-2 sm:p-2.5 rounded-2xl text-slate-300 shadow-xl cursor-pointer">
+                        <svg id="icon-sound-on" class="w-4 h-4 sm:w-5 sm:h-5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+                        </svg>
+                        <svg id="icon-sound-off" class="w-4 h-4 sm:w-5 sm:h-5 text-rose-400 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 5-Stage Quick Switcher Bar -->
+            <div id="stage-nav-bar" class="pointer-events-auto flex items-center gap-1.5 overflow-x-auto no-scrollbar bg-slate-950/75 backdrop-blur-md border border-slate-800/80 p-1 rounded-xl w-fit max-w-full shadow-lg"></div>
+        </header>
+
+        <!-- Center Prompts (STRIKE & Hold-to-Track Reeling Minigame) -->
+        <div class="fixed inset-0 z-20 flex flex-col items-center justify-center pointer-events-none px-4">
+            <div id="reel-hud" class="hidden w-full max-w-md bg-slate-950/90 backdrop-blur-md border-2 border-amber-400/85 rounded-3xl p-4 shadow-2xl mb-4">
+                <div class="flex items-center justify-between mb-2">
+                    <span id="reel-intensity-label" class="text-xs font-black uppercase tracking-wider text-amber-300">IKAN AGRESIF!</span>
+                    <span id="reel-state-badge" class="text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-400/50">AGRESIF</span>
+                </div>
+
+                <!-- Minigame Track: Kotak Bar Ikan + Panah Kecil Pemain -->
+                <div class="relative w-full h-11 bg-slate-900 rounded-2xl border-2 border-slate-700 overflow-hidden mb-2.5 shadow-inner">
+                    <!-- Grid ticks -->
+                    <div class="absolute inset-0 opacity-20" style="background-image: repeating-linear-gradient(90deg, transparent, transparent 9.8%, #94a3b8 10%);"></div>
+
+                    <!-- Kotak Bar Zona Ikan -->
+                    <div id="fish-zone-box" class="absolute top-1 bottom-1 rounded-xl bg-amber-400/35 border-2 border-amber-300 shadow-[0_0_15px_rgba(251,191,36,0.45)] flex items-center justify-center transition-colors duration-150" style="left: 35%; width: 24%;">
+                        <div class="w-1.5 h-4 rounded-full bg-amber-200/80"></div>
+                    </div>
+
+                    <!-- Panah Kecil Indikator Pemain (Dikendalikan dengan Tahan & Lepas) -->
+                    <div id="player-arrow-marker" class="absolute top-0 bottom-0 -translate-x-1/2 flex flex-col items-center justify-between py-0.5 pointer-events-none" style="left: 25%;">
+                        <svg class="w-4 h-4 text-emerald-300 drop-shadow-[0_0_6px_rgba(52,211,153,0.95)]" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10 15L3 6h14l-7 9z"/>
+                        </svg>
+                        <div class="w-1 flex-1 bg-emerald-300 rounded-full shadow-[0_0_8px_#34d399]"></div>
+                        <svg class="w-4 h-4 text-emerald-300 drop-shadow-[0_0_6px_rgba(52,211,153,0.95)]" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10 5l7 9H3l7-9z"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Bar Progres Penangkapan -->
+                <div class="w-full h-4 bg-slate-900 rounded-xl p-0.5 border border-slate-700 overflow-hidden relative">
+                    <div id="reel-progress-fill" class="h-full rounded-lg bg-gradient-to-r from-amber-500 via-yellow-400 to-emerald-400 transition-all duration-75" style="width: 32%;"></div>
+                </div>
+                <div class="flex justify-between text-[10px] font-bold uppercase tracking-wider mt-1.5">
+                    <span class="text-rose-400">Lepas</span>
+                    <span class="text-slate-400">Tahan = Kanan • Lepas = Kiri</span>
+                    <span class="text-emerald-400">Tarik Naik!</span>
+                </div>
+            </div>
+
+            <div id="strike-container" class="hidden pointer-events-auto flex-col items-center">
+                <div class="mb-2 bg-rose-600 text-white font-pixel text-[10px] sm:text-xs px-3.5 py-1.5 rounded-full shadow-lg animate-bounce">
+                    JORAN BERGETAR!!
+                </div>
+                <button id="btn-strike" class="btn-arcade animate-strike bg-gradient-to-b from-amber-400 via-orange-500 to-red-600 text-slate-950 font-pixel text-xl sm:text-3xl px-8 py-6 sm:px-12 sm:py-8 rounded-3xl border-4 border-yellow-200 tracking-wider uppercase cursor-pointer">
+                    STRIKE!
+                </button>
+                <div class="w-48 sm:w-64 h-2 bg-slate-900/90 rounded-full mt-3 overflow-hidden border border-slate-700">
+                    <div id="strike-timer-bar" class="h-full bg-amber-300 w-full"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Action Controls -->
+        <footer class="fixed bottom-0 left-0 right-0 z-20 p-3.5 sm:p-6 flex flex-col items-center justify-end pointer-events-none">
+            <div class="pointer-events-auto w-full max-w-md flex flex-col items-center gap-2">
+                <button id="btn-cast" class="btn-arcade w-full py-4 sm:py-5 px-6 rounded-3xl bg-gradient-to-b from-sky-400 to-blue-600 hover:from-sky-300 hover:to-blue-500 text-slate-950 font-black text-base sm:text-lg tracking-wide uppercase shadow-[0_6px_0_#1e3a8a] border-2 border-sky-200 flex items-center justify-center gap-3 cursor-pointer">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                    </svg>
+                    <span>LEMPAR KAIL</span>
+                </button>
+
+                <button id="btn-cancel" class="hidden btn-arcade w-full py-3.5 px-6 rounded-2xl bg-slate-900/90 hover:bg-slate-800 text-slate-300 font-bold text-sm tracking-wide uppercase border border-slate-700 shadow-lg cursor-pointer">
+                    Tarik Kail (Batal)
+                </button>
+
+                <button id="btn-reel" class="hidden btn-arcade w-full py-5 sm:py-6 px-6 rounded-3xl bg-gradient-to-b from-emerald-400 via-emerald-500 to-teal-700 text-slate-950 font-pixel text-sm sm:text-lg tracking-wider uppercase shadow-[0_7px_0_#064e3b] border-2 border-emerald-200 flex flex-col items-center justify-center gap-1 cursor-pointer touch-none">
+                    <span>TAHAN UNTUK MENARIK!</span>
+                    <span class="font-sans text-[11px] font-extrabold tracking-normal text-emerald-950/90">Tahan tombol/layar untuk geser panah ke kotak ikan!</span>
+                </button>
+
+                <p id="control-hint" class="text-[11px] text-slate-300/90 font-medium text-center drop-shadow">
+                    Stage 1: Got Perumahan
+                </p>
+            </div>
+        </footer>
+
+        <!-- Catch Result Modal -->
+        <div id="result-modal" class="hidden fixed inset-0 z-30 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
+            <div class="w-full max-w-sm bg-slate-900 border-2 border-slate-700 rounded-3xl p-6 text-center shadow-2xl">
+                <div id="result-badge" class="inline-block px-3.5 py-1 rounded-full text-xs font-black uppercase tracking-widest mb-3">
+                    TANGKAPAN BARU!
+                </div>
+                <div id="result-preview-box" class="w-44 h-32 mx-auto my-2 bg-slate-950/90 rounded-2xl border border-slate-800 flex items-center justify-center relative overflow-hidden">
+                    <canvas id="fishPreviewCanvas" width="176" height="128"></canvas>
+                </div>
+                <h2 id="result-title" class="text-xl sm:text-2xl font-black text-white tracking-tight mt-2">SAPU-SAPU GOT</h2>
+                <p id="result-subtitle" class="text-xs font-semibold text-slate-400 mt-1">Peluang Muncul: 15.0%</p>
+
+                <div class="grid grid-cols-3 gap-2 my-4 bg-slate-950/70 p-3 rounded-2xl border border-slate-800/80 text-center">
+                    <div>
+                        <p class="text-[10px] uppercase text-slate-500 font-bold">Berat</p>
+                        <p id="result-weight" class="text-xs sm:text-sm font-extrabold text-sky-300 mt-0.5">0.45 kg</p>
+                    </div>
+                    <div class="border-x border-slate-800">
+                        <p class="text-[10px] uppercase text-slate-500 font-bold">Durasi Tarik</p>
+                        <p id="result-taps" class="text-xs sm:text-sm font-extrabold text-emerald-300 mt-0.5">4.2 dtk</p>
+                    </div>
+                    <div>
+                        <p class="text-[10px] uppercase text-amber-500/80 font-bold">Hadiah</p>
+                        <p id="result-coins" class="text-xs sm:text-sm font-black text-amber-300 mt-0.5">+12 Koin</p>
+                    </div>
+                </div>
+
+                <p id="result-desc" class="text-xs text-slate-300 leading-relaxed mb-5 italic">
+                    "Ikan pembersih kaca yang betah hidup di got keruh perumahan!"
+                </p>
+
+                <button id="btn-continue" class="btn-arcade w-full py-4 rounded-2xl bg-gradient-to-r from-sky-400 to-blue-600 text-slate-950 font-black text-sm uppercase tracking-wider shadow-[0_4px_0_#1e3a8a] cursor-pointer">
+                    Lanjut Mancing
+                </button>
+            </div>
+        </div>
+
+        <!-- Toko Upgrade Modal -->
+        <div id="shop-modal" class="hidden fixed inset-0 z-40 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
+            <div class="w-full max-w-lg max-h-[88vh] bg-slate-900 border-2 border-amber-500/50 rounded-3xl flex flex-col overflow-hidden shadow-2xl">
+                <div class="p-4 sm:p-5 border-b border-slate-800 flex items-center justify-between bg-slate-950/70">
+                    <div>
+                        <h3 id="shop-title" class="text-base sm:text-xl font-black text-amber-300">Toko Perlengkapan Got</h3>
+                        <p id="shop-subtitle" class="text-xs text-slate-400 mt-0.5">Koin &amp; perlengkapan khusus Stage 1</p>
+                    </div>
+                    <button id="btn-close-shop" class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition cursor-pointer">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="px-5 py-2.5 bg-amber-500/10 border-b border-amber-500/20 flex items-center justify-between">
+                    <span id="shop-balance-label" class="text-xs font-bold text-amber-200/80 uppercase tracking-wider">Saldo Koin Got</span>
+                    <span id="shop-balance-value" class="text-base sm:text-lg font-black text-amber-300">0 Koin Got</span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2 p-3 bg-slate-950/40 border-b border-slate-800">
+                    <button id="tab-shop-rods" class="py-2.5 px-3 rounded-xl font-extrabold text-xs sm:text-sm bg-sky-500/20 text-sky-300 border border-sky-400/50 transition cursor-pointer">
+                        Joran Pancing
+                    </button>
+                    <button id="tab-shop-baits" class="py-2.5 px-3 rounded-xl font-extrabold text-xs sm:text-sm bg-slate-800/70 text-slate-400 border border-slate-700/70 hover:text-slate-200 transition cursor-pointer">
+                        Umpan Spesial
+                    </button>
+                </div>
+
+                <div id="shop-items-list" class="p-4 overflow-y-auto space-y-3 flex-1"></div>
+            </div>
+        </div>
+
+        <!-- Ember Koleksi Modal -->
+        <div id="bucket-modal" class="hidden fixed inset-0 z-40 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
+            <div class="w-full max-w-lg max-h-[88vh] bg-slate-900 border-2 border-slate-700 rounded-3xl flex flex-col overflow-hidden shadow-2xl">
+                <div class="p-4 sm:p-5 border-b border-slate-800 flex items-center justify-between bg-slate-950/60">
+                    <div>
+                        <h3 class="text-base sm:text-xl font-black text-white">Ember &amp; Ensiklopedia Ikan</h3>
+                        <p class="text-xs text-slate-400 mt-0.5">Kumpulkan semua tangkapan tiap stage untuk gelar jawara</p>
+                    </div>
+                    <button id="btn-close-bucket" class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition cursor-pointer">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- 5 Stage Tabs in Bucket -->
+                <div id="bucket-stage-tabs" class="flex items-center gap-1.5 p-3 overflow-x-auto no-scrollbar bg-slate-950/40 border-b border-slate-800"></div>
+
+                <div id="bucket-jawara-banner" class="hidden mx-4 mt-3 p-3.5 rounded-2xl bg-gradient-to-r from-amber-500/20 via-yellow-500/20 to-amber-500/20 border border-amber-400/60 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-amber-400/20 border border-amber-300 flex items-center justify-center shrink-0 text-amber-300">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M5 3h14v2h3v4c0 2.757-2.243 5-5 5h-.341A6.01 6.01 0 0113 16.91V19h4v2H7v-2h4v-2.09A6.01 6.01 0 017.341 14H7c-2.757 0-5-2.243-5-5V5h3V3zm-1 4v2c0 1.654 1.346 3 3 3h.09A5.978 5.978 0 016 9V7H4zm16 0h-2v2c0 1.073-.284 2.081-.781 2.953.092.031.186.047.281.047 1.654 0 3-1.346 3-3V7z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-[10px] font-black uppercase tracking-widest text-amber-300">Gelar Stage Lengkap</p>
+                            <p id="bucket-banner-title" class="text-xs sm:text-sm font-black text-white">JAWARA GOT KOMPLEK</p>
+                        </div>
+                    </div>
+                    <button id="btn-view-jawara" class="px-3 py-1.5 rounded-xl bg-amber-400 text-slate-950 font-black text-[11px] hover:bg-amber-300 transition shrink-0 cursor-pointer">
+                        Lihat Piagam
+                    </button>
+                </div>
+
+                <div id="bucket-list" class="p-4 overflow-y-auto space-y-2.5 flex-1"></div>
+
+                <div class="p-3.5 border-t border-slate-800 bg-slate-950/60 flex items-center justify-between text-xs text-slate-400">
+                    <span id="bucket-footer-info">Umpan: Remah Roti</span>
+                    <button id="btn-reset-data" class="text-rose-400 hover:text-rose-300 font-semibold underline cursor-pointer">
+                        Reset Data
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stage Completion Celebration Modal -->
+        <div id="jawara-modal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-lg flex items-center justify-center p-4">
+            <div class="relative w-full max-w-md bg-gradient-to-b from-slate-900 via-slate-900 to-amber-950/40 border-2 border-amber-400 rounded-3xl p-6 text-center shadow-[0_0_60px_rgba(251,191,36,0.35)] overflow-hidden">
+                <div id="jawara-pill" class="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-amber-400/20 border border-amber-400/60 text-amber-300 font-pixel text-[10px] tracking-widest uppercase mb-4">
+                    KOLEKSI STAGE 1 LENGKAP!
+                </div>
+
+                <div class="animate-trophy w-24 h-24 mx-auto my-2 rounded-3xl bg-gradient-to-b from-amber-300 via-amber-500 to-amber-700 p-1 shadow-[0_0_35px_rgba(245,158,11,0.6)]">
+                    <div class="w-full h-full rounded-[20px] bg-slate-950/90 flex items-center justify-center">
+                        <svg class="w-14 h-14 text-amber-400 drop-shadow" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M5 3h14v2h3v4c0 2.757-2.243 5-5 5h-.341A6.01 6.01 0 0113 16.91V19h4v2H7v-2h4v-2.09A6.01 6.01 0 017.341 14H7c-2.757 0-5-2.243-5-5V5h3V3zm-1 4v2c0 1.654 1.346 3 3 3h.09A5.978 5.978 0 016 9V7H4zm16 0h-2v2c0 1.073-.284 2.081-.781 2.953.092.031.186.047.281.047 1.654 0 3-1.346 3-3V7z"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <p class="text-xs font-extrabold uppercase tracking-[0.2em] text-amber-300/90 mt-3">
+                    SELAMAT! KAMU RESMI MENJADI
+                </p>
+                <h2 id="jawara-title" class="font-pixel text-base sm:text-xl leading-snug text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-yellow-300 to-amber-400 mt-2">
+                    JAWARA GOT KOMPLEK
+                </h2>
+
+                <p id="jawara-desc" class="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed">
+                    Seluruh 8 penghuni got perumahan berhasil kamu taklukkan!
+                </p>
+
+                <div class="grid grid-cols-2 gap-3 mt-5 bg-slate-950/80 p-3.5 rounded-2xl border border-amber-500/30">
+                    <div>
+                        <p class="text-[10px] uppercase text-slate-400 font-bold">Total Ikan Didaratkan</p>
+                        <p id="jawara-total-fish" class="text-base sm:text-lg font-black text-emerald-300 mt-0.5">0 Ekor</p>
+                    </div>
+                    <div class="border-l border-slate-800">
+                        <p id="jawara-coins-label" class="text-[10px] uppercase text-slate-400 font-bold">Saldo Koin Stage</p>
+                        <p id="jawara-total-coins" class="text-base sm:text-lg font-black text-amber-300 mt-0.5">0 Koin</p>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex flex-col gap-2.5">
+                    <button id="btn-go-next-stage" class="btn-arcade w-full py-4 px-4 rounded-2xl bg-gradient-to-r from-emerald-400 via-teal-400 to-emerald-500 text-slate-950 font-black text-xs sm:text-sm tracking-wide shadow-[0_5px_0_#065f46] cursor-pointer">
+                        LANJUT KE STAGE 2: KALI SAWAH →
+                    </button>
+                    <button id="btn-close-jawara" class="w-full py-3 rounded-2xl bg-slate-800/90 hover:bg-slate-800 border border-slate-700 text-slate-200 font-bold text-xs sm:text-sm tracking-wide cursor-pointer">
+                        Tetap Mancing di Sini
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * ============================================================================
+         * 1. KONFIGURASI 5 STAGE, 40 SPESIES IKAN, JORAN & UMPAN TERPISAH PER STAGE
+         *    Kesulitan tap-tap ditingkatkan & hadiah koin dikurangi sedikit agar menantang.
+         * ============================================================================
+         */
+        const STAGES_CONFIG = {
+            1: {
+                id: 1,
+                shortNav: 'S1: Got',
+                name: 'Got Perumahan',
+                coinUnit: 'Koin Got',
+                jawaraTitle: 'JAWARA GOT KOMPLEK',
+                jawaraDesc: 'Ke-9 penghuni & harta karun got perumahan berhasil kamu daratkan semua! Saatnya naik level ke aliran Kali Dekat Sawah (mulai dari 0 Koin Kali).',
+                nextBtnText: 'LANJUT KE STAGE 2: KALI SAWAH →',
+                accentTheme: 'slate',
+                fish: [
+                    { id: 'sempak_nyangkut', stage: 1, name: 'SEMPAK NYANGKUT', weightChance: 48, tier: 'common', baseCoins: 6, rarity: 'BIASA', rarityColor: 'text-sky-200 bg-sky-700/40 border-sky-400/50', accentHex: '#bae6fd', tapGain: 7.0, drainPerSec: 14.5, minKg: 0.12, maxKg: 0.45, intensityLabel: 'BERAT BASAH TERENDAM AIR GOT!', desc: 'Sempak loreng basah kuyup entah milik warga blok mana yang tersangkut di ranting gorong-gorong!' },
+                    { id: 'guppy_got', stage: 1, name: 'ANAK GUPPY GOT', weightChance: 45, tier: 'common', baseCoins: 8, rarity: 'BIASA', rarityColor: 'text-slate-300 bg-slate-700/60 border-slate-500/40', accentHex: '#93c5fd', tapGain: 6.8, drainPerSec: 16, minKg: 0.01, maxKg: 0.03, intensityLabel: 'KEDUTAN KECIL DI GOT', desc: 'Ikan kecil warna-warni yang berenang bergerombol di saluran air perumahan.' },
+                    { id: 'sapu_sapu_got', stage: 1, name: 'SAPU-SAPU GOT', weightChance: 40, tier: 'common', baseCoins: 11, rarity: 'BIASA', rarityColor: 'text-stone-300 bg-stone-700/60 border-stone-500/50', accentHex: '#a8a29e', tapGain: 5.8, drainPerSec: 18, minKg: 0.15, maxKg: 0.65, intensityLabel: 'MENEMPEL DI DINDING BETON!', desc: 'Ikan sapu-sapu hitam bersisik keras yang betah hidup di got perumahan!' },
+                    { id: 'cere_got', stage: 1, name: 'IKAN CERE / SERIBU', weightChance: 38, tier: 'common', baseCoins: 9, rarity: 'BIASA', rarityColor: 'text-sky-300 bg-sky-500/20 border-sky-400/40', accentHex: '#7dd3fc', tapGain: 6.5, drainPerSec: 16.5, minKg: 0.01, maxKg: 0.04, intensityLabel: 'SAMBARAN CEPAT!', desc: 'Ikan mungil gesit pemakan jentik nyamuk di permukaan air got.' },
+                    { id: 'kecebong_raksasa', stage: 1, name: 'KECEBONG RAKSASA', weightChance: 26, tier: 'uncommon', baseCoins: 16, rarity: 'LUMAYAN', rarityColor: 'text-lime-300 bg-lime-500/20 border-lime-400/40', accentHex: '#bef264', tapGain: 5.0, drainPerSec: 20, minKg: 0.05, maxKg: 0.18, intensityLabel: 'KIBASAN EKOR BERLENDIR!', desc: 'Berudu katak bangkong berukuran jumbo yang bersembunyi di bawah gorong-gorong.' },
+                    { id: 'lele_got', stage: 1, name: 'LELE GOT KUMIS', weightChance: 22, tier: 'uncommon', baseCoins: 22, rarity: 'LUMAYAN', rarityColor: 'text-amber-300 bg-amber-500/20 border-amber-400/40', accentHex: '#fbbf24', tapGain: 4.3, drainPerSec: 22.5, minKg: 0.35, maxKg: 1.40, intensityLabel: 'BERONTAK DI LUMPUR GOT!', desc: 'Lele lokal tahan banting yang bersarang di lubang saluran pembuangan.' },
+                    { id: 'betok_got', stage: 1, name: 'BETOK / PEPUYU GOT', weightChance: 15, tier: 'rare', baseCoins: 35, rarity: 'AGAK LANGKA', rarityColor: 'text-emerald-300 bg-emerald-500/20 border-emerald-400/40', accentHex: '#34d399', tapGain: 3.5, drainPerSec: 26, minKg: 0.15, maxKg: 0.50, intensityLabel: 'SIRIP TAJAM MENGUNCI!', desc: 'Ikan bandel berduri sirip tajam yang sanggup merayap di atas paving basah.' },
+                    { id: 'belut_got', stage: 1, name: 'BELUT GOT LICIN', weightChance: 10, tier: 'rare', baseCoins: 55, rarity: 'LANGKA', rarityColor: 'text-purple-300 bg-purple-500/20 border-purple-400/40', accentHex: '#c084fc', tapGain: 2.7, drainPerSec: 30, minKg: 0.40, maxKg: 1.50, intensityLabel: 'BELITAN GORONG-GORONG!!', desc: 'Sangat licin dan menarik mundur ke dalam celah beton got!' },
+                    { id: 'gabus_got_mutan', stage: 1, name: 'IKAN GABUS GOT MUTAN', weightChance: 6, tier: 'boss', baseCoins: 110, rarity: 'SUPER LANGKA', rarityColor: 'text-rose-300 bg-rose-600/30 border-rose-400/60', accentHex: '#f43f5e', tapGain: 2.0, drainPerSec: 35, minKg: 1.80, maxKg: 5.20, intensityLabel: 'BOSS GOT KOMPLEK!! TAP CEPAT!!', desc: 'Predator penguasa saluran utama komplek! Rahangnya menyambar apa saja yang lewat.' }
+                ],
+                rods: [
+                    { id: 's1_r1', level: 1, name: 'Ranting Kawat', shortName: 'Ranting Kawat', price: 0, powerMult: 1.0, drainMult: 1.0, colors: ['#292524', '#57534e', '#78716c', '#d6d3d1'], desc: 'Ranting pohon dengan ujung kawat seadanya (Power 1.0x).' },
+                    { id: 's1_r2', level: 2, name: 'Bambu Jemuran', shortName: 'Bambu Jemuran', price: 45, powerMult: 1.4, drainMult: 0.85, colors: ['#3f6212', '#65a30d', '#a3e635', '#ecfccb'], desc: 'Galah bambu bekas jemuran tetangga (Power 1.4x, Senar +18%).' },
+                    { id: 's1_r3', level: 3, name: 'Fiber Bekas', shortName: 'Fiber Bekas', price: 120, powerMult: 1.95, drainMult: 0.70, colors: ['#1e3a8a', '#0284c7', '#38bdf8', '#e0f2fe'], desc: 'Joran fiberglass rakitan ulang yang lentur (Power 1.95x, Senar +43%).' },
+                    { id: 's1_r4', level: 4, name: 'Joran Sultan Got', shortName: 'Sultan Got', price: 280, powerMult: 2.75, drainMult: 0.56, colors: ['#78350f', '#d97706', '#fbbf24', '#fef08a'], desc: 'Joran berlapis krom anti-karat (Power 2.75x, Senar +79%). Gabus Got tak berkutik!' }
+                ],
+                baits: [
+                    { id: 's1_b1', name: 'Remah Roti', shortName: 'Remah Roti', price: 0, waitRange: [1.7, 3.8], commonMult: 1.0, uncommonMult: 1.0, rareMult: 1.0, bossMult: 1.0, desc: 'Remah roti tawar murah meriah. Disukai Guppy, Cere, dan Sapu-Sapu Got.' },
+                    { id: 's1_b2', name: 'Pelet Lele', shortName: 'Pelet Lele', price: 35, waitRange: [1.3, 2.9], commonMult: 0.65, uncommonMult: 1.4, rareMult: 1.25, bossMult: 1.15, desc: 'Aroma amis pelet kolam mengundang Lele Got & Kecebong Raksasa.' },
+                    { id: 's1_b3', name: 'Cacing Tanah', shortName: 'Cacing Tanah', price: 95, waitRange: [1.0, 2.2], commonMult: 0.40, uncommonMult: 0.9, rareMult: 2.0, bossMult: 1.6, desc: 'Galian tanah lembap! Favorit Betok & Belut Got Licin.' },
+                    { id: 's1_b4', name: 'Jeroan Ayam', shortName: 'Jeroan Ayam', price: 210, waitRange: [0.75, 1.7], commonMult: 0.22, uncommonMult: 0.6, rareMult: 2.0, bossMult: 3.3, desc: 'Bau tajam menyengat yang langsung memancing Gabus Got Mutan!' }
+                ]
+            },
+            2: {
+                id: 2,
+                shortNav: 'S2: Kali',
+                name: 'Kali Dekat Sawah',
+                coinUnit: 'Koin Kali',
+                jawaraTitle: 'PENAKLUK KALI SAWAH',
+                jawaraDesc: 'Seluruh 9 penghuni & temuan unik kali aliran sawah berhasil ditaklukkan! Kini saatnya menuju perairan terbuka di Waduk Luas (mulai dari 0 Koin Waduk).',
+                nextBtnText: 'LANJUT KE STAGE 3: WADUK LUAS →',
+                accentTheme: 'lime',
+                fish: [
+                    { id: 'celana_mas_rusdi', stage: 2, name: 'CELANA MAS RUSDI', weightChance: 44, tier: 'common', baseCoins: 10, rarity: 'BIASA', rarityColor: 'text-amber-200 bg-amber-600/30 border-amber-400/50', accentHex: '#fcd34d', tapGain: 6.4, drainPerSec: 17.0, minKg: 0.35, maxKg: 0.95, intensityLabel: 'BERAT KAIN BASAH HANYUT DI KALI!', desc: 'Celana santai kotak-kotak milik Mas Rusdi yang konon hanyut saat sedang mencuci kaki di pinggir kali sawah!' },
+                    { id: 'wader_cakul', stage: 2, name: 'WADER CAKUL', weightChance: 45, tier: 'common', baseCoins: 12, rarity: 'BIASA', rarityColor: 'text-lime-200 bg-lime-500/20 border-lime-400/40', accentHex: '#bef264', tapGain: 6.3, drainPerSec: 17.5, minKg: 0.02, maxKg: 0.09, intensityLabel: 'KEDUTAN ARUS SAWAH', desc: 'Ikan kecil perak berbintik hitam khas aliran irigasi persawahan.' },
+                    { id: 'sapu_sapu_kali', stage: 2, name: 'SAPU-SAPU KALI', weightChance: 40, tier: 'common', baseCoins: 15, rarity: 'BIASA', rarityColor: 'text-amber-200 bg-amber-700/30 border-amber-500/50', accentHex: '#d97706', tapGain: 5.4, drainPerSec: 19.5, minKg: 0.25, maxKg: 1.10, intensityLabel: 'MENEMPEL DI BATU KALI!', desc: 'Sapu-sapu berbatik coklat keemasan penghuni bebatuan kali dekat sawah!' },
+                    { id: 'uceng_kali', stage: 2, name: 'UCENG KALI', weightChance: 38, tier: 'common', baseCoins: 13, rarity: 'BIASA', rarityColor: 'text-yellow-200 bg-yellow-500/20 border-yellow-400/40', accentHex: '#fde047', tapGain: 6.0, drainPerSec: 18, minKg: 0.02, maxKg: 0.07, intensityLabel: 'GETARAN HALUS ARUS!', desc: 'Ikan ramping bertubuh belang halus yang gemar berenang di dasar berkerikil.' },
+                    { id: 'mujair_kali', stage: 2, name: 'MUJAIR KALI', weightChance: 26, tier: 'uncommon', baseCoins: 24, rarity: 'LUMAYAN', rarityColor: 'text-emerald-300 bg-emerald-500/20 border-emerald-400/40', accentHex: '#34d399', tapGain: 4.6, drainPerSec: 22, minKg: 0.20, maxKg: 0.90, intensityLabel: 'TARIKAN MENYAMPING!', desc: 'Ikan mujair liar berbadan pipih yang gesit berkelit di arus kali.' },
+                    { id: 'sepat_sawah', stage: 2, name: 'SEPAT SAWAH', weightChance: 22, tier: 'uncommon', baseCoins: 28, rarity: 'LUMAYAN', rarityColor: 'text-teal-300 bg-teal-500/20 border-teal-400/40', accentHex: '#2dd4bf', tapGain: 4.2, drainPerSec: 23.5, minKg: 0.12, maxKg: 0.45, intensityLabel: 'SENTAKAN TEPAT DI RUMPUT!', desc: 'Ikan penghuni pintu air sawah dan parit jernih di tepi kali.' },
+                    { id: 'baung_kali', stage: 2, name: 'BAUNG KALI', weightChance: 15, tier: 'rare', baseCoins: 48, rarity: 'AGAK LANGKA', rarityColor: 'text-orange-300 bg-orange-500/20 border-orange-400/40', accentHex: '#fb923c', tapGain: 3.3, drainPerSec: 27.5, minKg: 0.60, maxKg: 2.50, intensityLabel: 'PATIL TAJAM & TARIKAN BERAT!', desc: 'Ikan berkumis panjang penghuni lubuk kali dengan patil yang tajam.' },
+                    { id: 'sidat_kali', stage: 2, name: 'SIDAT KALI', weightChance: 10, tier: 'rare', baseCoins: 75, rarity: 'LANGKA', rarityColor: 'text-indigo-300 bg-indigo-500/20 border-indigo-400/40', accentHex: '#818cf8', tapGain: 2.5, drainPerSec: 31.5, minKg: 1.20, maxKg: 4.80, intensityLabel: 'TENAGA BELIT LUBUK KALI!!', desc: 'Ikan bertubuh panjang berotot kuat yang keluar mencari mangsa di arus tenang.' },
+                    { id: 'hampala_kali', stage: 2, name: 'HAMPALA KALI DERAS', weightChance: 6, tier: 'boss', baseCoins: 145, rarity: 'SUPER LANGKA', rarityColor: 'text-rose-300 bg-rose-600/30 border-rose-400/60', accentHex: '#fb7185', tapGain: 1.85, drainPerSec: 36.5, minKg: 2.20, maxKg: 6.50, intensityLabel: 'SAMBARAN KILAT HAMPALA!! TAP!!', desc: 'Predator tercepat di aliran kali sawah! Sekali menyambar langsung menarik senar!' }
+                ],
+                rods: [
+                    { id: 's2_r1', level: 1, name: 'Bambu Apus', shortName: 'Bambu Apus', price: 0, powerMult: 1.0, drainMult: 1.0, colors: ['#365314', '#4d7c0f', '#84cc16', '#d9f99d'], desc: 'Joran bambu apus ruas panjang khas pemancing desa (Power 1.0x).' },
+                    { id: 's2_r2', level: 2, name: 'Tegek Sawah', shortName: 'Tegek Sawah', price: 65, powerMult: 1.45, drainMult: 0.84, colors: ['#14532d', '#15803d', '#4ade80', '#dcfce7'], desc: 'Joran tegek ringan anti-melengkung patah (Power 1.45x, Senar +19%).' },
+                    { id: 's2_r3', level: 3, name: 'Carbon Kali', shortName: 'Carbon Kali', price: 170, powerMult: 2.0, drainMult: 0.68, colors: ['#1e293b', '#0f766e', '#2dd4bf', '#ccfbf1'], desc: 'Joran karbon responsif penahan arus kali (Power 2.0x, Senar +47%).' },
+                    { id: 's2_r4', level: 4, name: 'Joran Pawang Kali', shortName: 'Pawang Kali', price: 390, powerMult: 2.85, drainMult: 0.55, colors: ['#713f12', '#ca8a04', '#facc15', '#fef9c3'], desc: 'Joran andalan jawara sungai pedesaan (Power 2.85x, Senar +82%).' }
+                ],
+                baits: [
+                    { id: 's2_b1', name: 'Lumut Sawah', shortName: 'Lumut Sawah', price: 0, waitRange: [1.7, 3.8], commonMult: 1.0, uncommonMult: 1.0, rareMult: 1.0, bossMult: 1.0, desc: 'Lumut hijau segar dari saluran irigasi sawah. Favorit Wader, Uceng & Sapu-Sapu Kali.' },
+                    { id: 's2_b2', name: 'Jangkrik', shortName: 'Jangkrik', price: 50, waitRange: [1.3, 2.9], commonMult: 0.65, uncommonMult: 1.4, rareMult: 1.3, bossMult: 1.15, desc: 'Jangkrik pematang sawah! Mengundang Mujair & Sepat Sawah.' },
+                    { id: 's2_b3', name: 'Cacing Merah', shortName: 'Cacing Merah', price: 130, waitRange: [1.0, 2.2], commonMult: 0.38, uncommonMult: 0.85, rareMult: 2.1, bossMult: 1.65, desc: 'Cacing merah kesukaan Baung Kali & Sidat di dasar lubuk.' },
+                    { id: 's2_b4', name: 'Udang Kali', shortName: 'Udang Kali', price: 290, waitRange: [0.75, 1.7], commonMult: 0.20, uncommonMult: 0.55, rareMult: 2.05, bossMult: 3.4, desc: 'Udang kali hidup! Umpan paling mematikan untuk memancing Hampala Kali Deras.' }
+                ]
+            },
+            3: {
+                id: 3,
+                shortNav: 'S3: Waduk',
+                name: 'Waduk Luas',
+                coinUnit: 'Koin Waduk',
+                jawaraTitle: 'PENGUASA WADUK KABUPATEN',
+                jawaraDesc: 'Seluruh 8 ikan besar Waduk Luas berhasil didaratkan! Kini saatnya menembus rimbunnya Rawa Hijau Indonesia (mulai dari 0 Koin Rawa).',
+                nextBtnText: 'LANJUT KE STAGE 4: RAWA HIJAU →',
+                accentTheme: 'sky',
+                // Tanpa ikan sapu-sapu sesuai permintaan user!
+                fish: [
+                    { id: 'nila_waduk', stage: 3, name: 'NILA WADUK', weightChance: 45, tier: 'common', baseCoins: 18, rarity: 'BIASA', rarityColor: 'text-sky-200 bg-sky-500/20 border-sky-400/40', accentHex: '#7dd3fc', tapGain: 5.8, drainPerSec: 19, minKg: 0.30, maxKg: 1.30, intensityLabel: 'TARIKAN NILA KERAMBA!', desc: 'Ikan nila merah & hitam yang hidup bebas di sekitar keramba jaring apung waduk.' },
+                    { id: 'tawes_waduk', stage: 3, name: 'TAWES WADUK', weightChance: 42, tier: 'common', baseCoins: 20, rarity: 'BIASA', rarityColor: 'text-slate-200 bg-slate-600/30 border-slate-400/40', accentHex: '#cbd5e1', tapGain: 5.5, drainPerSec: 19.5, minKg: 0.40, maxKg: 1.80, intensityLabel: 'SISIK PERAK BERKELIT!', desc: 'Ikan bersisik perak mengkilap yang gemar menyambar pelet terapung di waduk.' },
+                    { id: 'patin_waduk', stage: 3, name: 'PATIN WADUK', weightChance: 30, tier: 'uncommon', baseCoins: 34, rarity: 'LUMAYAN', rarityColor: 'text-cyan-300 bg-cyan-500/20 border-cyan-400/40', accentHex: '#22d3ee', tapGain: 4.4, drainPerSec: 23, minKg: 1.50, maxKg: 6.50, intensityLabel: 'DORONGAN TENAGA PATIN!', desc: 'Ikan patin besar penghuni perairan dalam waduk dengan tarikan konstan.' },
+                    { id: 'ikan_mas_babon', stage: 3, name: 'IKAN MAS BABON', weightChance: 26, tier: 'uncommon', baseCoins: 42, rarity: 'LUMAYAN', rarityColor: 'text-amber-300 bg-amber-500/20 border-amber-400/40', accentHex: '#fbbf24', tapGain: 4.0, drainPerSec: 24.5, minKg: 2.00, maxKg: 8.50, intensityLabel: 'TARIKAN INDUKAN BABON!', desc: 'Ikan mas jingga keemasan berukuran jumbo yang sangat cerdik melepas kail.' },
+                    { id: 'bawal_waduk', stage: 3, name: 'BAWAL WADUK', weightChance: 17, tier: 'rare', baseCoins: 65, rarity: 'AGAK LANGKA', rarityColor: 'text-orange-300 bg-orange-500/20 border-orange-400/40', accentHex: '#fb923c', tapGain: 3.3, drainPerSec: 28, minKg: 1.80, maxKg: 7.20, intensityLabel: 'GIGITAN TAJAM BAWAL!', desc: 'Ikan berbadan lebar sirip merah dengan gigi kuat pemutus senar tipis.' },
+                    { id: 'gurame_waduk', stage: 3, name: 'GURAME WADUK', weightChance: 14, tier: 'rare', baseCoins: 78, rarity: 'AGAK LANGKA', rarityColor: 'text-emerald-300 bg-emerald-500/20 border-emerald-400/40', accentHex: '#34d399', tapGain: 3.0, drainPerSec: 29.5, minKg: 2.20, maxKg: 8.00, intensityLabel: 'TARIKAN BERAT KE DASAR!', desc: 'Gurame tua berukuran besar yang bersembunyi di antara tonggak bambu waduk.' },
+                    { id: 'toman_waduk', stage: 3, name: 'GABUS TOMAN WADUK', weightChance: 9, tier: 'rare', baseCoins: 120, rarity: 'LANGKA', rarityColor: 'text-indigo-300 bg-indigo-500/20 border-indigo-400/40', accentHex: '#818cf8', tapGain: 2.3, drainPerSec: 33, minKg: 4.50, maxKg: 15.0, intensityLabel: 'MONSTER PREDATOR WADUK!!', desc: 'Toman bercorak loreng biru-hitam yang terkenal ganas menjaga teritorial waduk!' },
+                    { id: 'arapaima_waduk', stage: 3, name: 'ARAPAIMA WADUK TERLEPAS', weightChance: 5, tier: 'boss', baseCoins: 220, rarity: 'SUPER LANGKA', rarityColor: 'text-rose-300 bg-rose-600/35 border-rose-400/70', accentHex: '#f43f5e', tapGain: 1.7, drainPerSec: 38, minKg: 35.0, maxKg: 110.0, intensityLabel: 'LEGENDA WADUK!! TAP MATI-MATIAN!!', desc: 'Ikan raksasa bersisik merah menyala yang tumbuh raksasa di dasar waduk!' }
+                ],
+                rods: [
+                    { id: 's3_r1', level: 1, name: 'Joran Fiber Waduk', shortName: 'Fiber Waduk', price: 0, powerMult: 1.0, drainMult: 1.0, colors: ['#1e3a8a', '#2563eb', '#60a5fa', '#dbeafe'], desc: 'Joran standar pemancing dermaga waduk (Power 1.0x).' },
+                    { id: 's3_r2', level: 2, name: 'Carbon Casting', shortName: 'Carbon Casting', price: 95, powerMult: 1.45, drainMult: 0.83, colors: ['#0f172a', '#0284c7', '#38bdf8', '#f0f9ff'], desc: 'Joran lempar jarak jauh berbahan karbon ringan (Power 1.45x, Senar +20%).' },
+                    { id: 's3_r3', level: 3, name: 'Graphite Pro', shortName: 'Graphite Pro', price: 240, powerMult: 2.05, drainMult: 0.67, colors: ['#1e1b4b', '#4f46e5', '#a78bfa', '#ede9fe'], desc: 'Batang grafit berkekuatan tinggi penahan Bawal & Toman (Power 2.05x, Senar +49%).' },
+                    { id: 's3_r4', level: 4, name: 'Joran Sultan Waduk', shortName: 'Sultan Waduk', price: 540, powerMult: 2.95, drainMult: 0.54, colors: ['#78350f', '#d97706', '#fbbf24', '#fef9c3'], desc: 'Joran turnamen galatama kelas atas (Power 2.95x, Senar +85%). Siap tarik Arapaima!' }
+                ],
+                baits: [
+                    { id: 's3_b1', name: 'Pelet Wangi', shortName: 'Pelet Wangi', price: 0, waitRange: [1.7, 3.8], commonMult: 1.0, uncommonMult: 1.0, rareMult: 1.0, bossMult: 1.0, desc: 'Pelet aroma pandan wangi. Disukai Nila & Tawes Waduk.' },
+                    { id: 's3_b2', name: 'Jagung Manis', shortName: 'Jagung Manis', price: 75, waitRange: [1.3, 2.9], commonMult: 0.65, uncommonMult: 1.45, rareMult: 1.3, bossMult: 1.15, desc: 'Pipilan jagung manis kuning! Umpan favorit Patin & Ikan Mas Babon.' },
+                    { id: 's3_b3', name: 'Cacing Kalung', shortName: 'Cacing Kalung', price: 190, waitRange: [1.0, 2.2], commonMult: 0.35, uncommonMult: 0.85, rareMult: 2.15, bossMult: 1.7, desc: 'Cacing besar berkalung putih incaran Bawal, Gurame & Toman Waduk.' },
+                    { id: 's3_b4', name: 'Umpan Racikan Rahasia', shortName: 'Racikan Rahasia', price: 420, waitRange: [0.75, 1.7], commonMult: 0.18, uncommonMult: 0.52, rareMult: 2.1, bossMult: 3.6, desc: 'Racikan rahasia juara galatama yang langsung memancing Arapaima Waduk!' }
+                ]
+            },
+            4: {
+                id: 4,
+                shortNav: 'S4: Rawa',
+                name: 'Rawa Hijau Indonesia',
+                coinUnit: 'Koin Rawa',
+                jawaraTitle: 'RAJA RAWA NUSANTARA',
+                jawaraDesc: 'Ke-8 penghuni Rawa Hijau Indonesia termasuk Buaya Muara Rawa berhasil kamu tundukkan! Kini berlayarlah ke Stage terakhir: Tengah Laut (mulai dari 0 Koin Laut)!',
+                nextBtnText: 'LANJUT KE STAGE 5: TENGAH LAUT →',
+                accentTheme: 'emerald',
+                fish: [
+                    { id: 'sepat_rawa_id', stage: 4, name: 'SEPAT RAWA', weightChance: 45, tier: 'common', baseCoins: 24, rarity: 'BIASA', rarityColor: 'text-emerald-200 bg-emerald-500/20 border-emerald-400/40', accentHex: '#6ee7b7', tapGain: 5.4, drainPerSec: 20, minKg: 0.12, maxKg: 0.45, intensityLabel: 'KEDUTAN DI BAWAH TERATAI', desc: 'Ikan pipih khas rawa-rawa Sumatera & Kalimantan yang hidup di sela teratai.' },
+                    { id: 'betok_rawa_id', stage: 4, name: 'BETOK RAWA', weightChance: 42, tier: 'common', baseCoins: 26, rarity: 'BIASA', rarityColor: 'text-lime-200 bg-lime-500/20 border-lime-400/40', accentHex: '#bef264', tapGain: 5.2, drainPerSec: 20.5, minKg: 0.18, maxKg: 0.65, intensityLabel: 'SENTAKAN KERAS DI ECENG!', desc: 'Ikan papuyu rawa berwarna hijau gelap yang tangguh di perairan tenang.' },
+                    { id: 'tamakang_rawa', stage: 4, name: 'TAMAKANG RAWA', weightChance: 30, tier: 'uncommon', baseCoins: 45, rarity: 'LUMAYAN', rarityColor: 'text-teal-300 bg-teal-500/20 border-teal-400/40', accentHex: '#2dd4bf', tapGain: 4.1, drainPerSec: 24, minKg: 0.45, maxKg: 1.60, intensityLabel: 'TARIKAN BERPUTAR DI RAWA!', desc: 'Ikan gurame rawa bertubuh bundar dengan bibir tebal khas rawa gambut Indonesia.' },
+                    { id: 'lele_lembat', stage: 4, name: 'LELE LEMBAT RAWA', weightChance: 26, tier: 'uncommon', baseCoins: 52, rarity: 'LUMAYAN', rarityColor: 'text-amber-300 bg-amber-500/20 border-amber-400/40', accentHex: '#fbbf24', tapGain: 3.8, drainPerSec: 25.5, minKg: 0.80, maxKg: 3.20, intensityLabel: 'MENYELINAP KE AKAR BAKAU!', desc: 'Lele hutan rawa bertubuh memanjang berwarna coklat kehitaman dengan patil berbisa.' },
+                    { id: 'belut_rawa_purba', stage: 4, name: 'BELUT RAWA PURBA', weightChance: 17, tier: 'rare', baseCoins: 82, rarity: 'AGAK LANGKA', rarityColor: 'text-orange-300 bg-orange-500/20 border-orange-400/40', accentHex: '#fb923c', tapGain: 3.1, drainPerSec: 29, minKg: 1.50, maxKg: 5.00, intensityLabel: 'BELITAN LUMPUR PEKAT!', desc: 'Belut raksasa penghuni lubang gambut dalam di bawah rimbun eceng gondok.' },
+                    { id: 'gabus_rawa_hitam', stage: 4, name: 'GABUS RAWA HITAM', weightChance: 14, tier: 'rare', baseCoins: 95, rarity: 'AGAK LANGKA', rarityColor: 'text-cyan-300 bg-cyan-500/20 border-cyan-400/40', accentHex: '#38bdf8', tapGain: 2.8, drainPerSec: 30.5, minKg: 2.80, maxKg: 8.80, intensityLabel: 'SAMBARAN HARUAN RAWA!!', desc: 'Ikan haruan rawa bertubuh hitam legam yang menyergap mangsa dari balik teratai.' },
+                    { id: 'tapah_rawa', stage: 4, name: 'TAPAH RAWA', weightChance: 9, tier: 'rare', baseCoins: 155, rarity: 'LANGKA', rarityColor: 'text-purple-300 bg-purple-500/20 border-purple-400/40', accentHex: '#c084fc', tapGain: 2.15, drainPerSec: 34.5, minKg: 12.0, maxKg: 45.0, intensityLabel: 'RAKSASA LUBUK RAWA!!', desc: 'Ikan berkumis raksasa bermulut lebar penghuni dasar rawa pedalaman Nusantara!' },
+                    { id: 'buaya_muara_id', stage: 4, name: 'BUAYA MUARA RAWA', weightChance: 5, tier: 'boss', baseCoins: 290, rarity: 'SUPER LANGKA', rarityColor: 'text-emerald-200 bg-emerald-600/35 border-emerald-300/75', accentHex: '#10b981', tapGain: 1.55, drainPerSec: 39.5, minKg: 90.0, maxKg: 260.0, intensityLabel: 'DEATH ROLL!! SAMPAN BERGUNCANG!!', desc: 'PENGUASA TERTINGGI RAWA INDONESIA! Putaran mautnya menguji kekuatan jari maksimal!' }
+                ],
+                rods: [
+                    { id: 's4_r1', level: 1, name: 'Ranting Bakau', shortName: 'Ranting Bakau', price: 0, powerMult: 1.0, drainMult: 1.0, colors: ['#291d12', '#4a3520', '#65492c', '#a3e635'], desc: 'Ranting bakau rawa ikatan tali rami (Power 1.0x).' },
+                    { id: 's4_r2', level: 2, name: 'Bambu Petung Rawa', shortName: 'Bambu Petung', price: 125, powerMult: 1.48, drainMult: 0.83, colors: ['#14532d', '#3f6212', '#84cc16', '#ecfccb'], desc: 'Bambu petung tebal berlumut hijau (Power 1.48x, Senar +20%).' },
+                    { id: 's4_r3', level: 3, name: 'Fiber Lumut', shortName: 'Fiber Lumut', price: 310, powerMult: 2.1, drainMult: 0.66, colors: ['#064e3b', '#0d9488', '#2dd4bf', '#ccfbf1'], desc: 'Komposit anti-lumpur hijau zamrud (Power 2.1x, Senar +52%).' },
+                    { id: 's4_r4', level: 4, name: 'Joran Pawang Rawa', shortName: 'Pawang Rawa', price: 690, powerMult: 3.05, drainMult: 0.53, colors: ['#022c22', '#059669', '#34d399', '#fde047'], desc: 'Pusaka pawang rawa Nusantara (Power 3.05x, Senar +89%). Penakluk Buaya Muara!' }
+                ],
+                baits: [
+                    { id: 's4_b1', name: 'Cacing Rawa', shortName: 'Cacing Rawa', price: 0, waitRange: [1.7, 3.8], commonMult: 1.0, uncommonMult: 1.0, rareMult: 1.0, bossMult: 1.0, desc: 'Cacing tanah gambut tepi rawa. Disukai Sepat & Betok Rawa.' },
+                    { id: 's4_b2', name: 'Katak Kecil', shortName: 'Katak Kecil', price: 100, waitRange: [1.3, 2.9], commonMult: 0.65, uncommonMult: 1.45, rareMult: 1.3, bossMult: 1.15, desc: 'Katak sawah hidup! Menarik Tamakang & Lele Lembat Rawa.' },
+                    { id: 's4_b3', name: 'Jangkrik Hutan', shortName: 'Jangkrik Hutan', price: 250, waitRange: [1.0, 2.2], commonMult: 0.35, uncommonMult: 0.85, rareMult: 2.15, bossMult: 1.75, desc: 'Jangkrik hutan beraroma tajam favorit Gabus Rawa Hitam & Tapah.' },
+                    { id: 's4_b4', name: 'Daging Amis Rawa', shortName: 'Daging Amis', price: 560, waitRange: [0.75, 1.7], commonMult: 0.18, uncommonMult: 0.50, rareMult: 2.15, bossMult: 3.8, desc: 'Umpan amis khusus mengundang Buaya Muara Rawa muncul ke permukaan!' }
+                ]
+            },
+            5: {
+                id: 5,
+                shortNav: 'S5: Laut',
+                name: 'Tengah Laut',
+                coinUnit: 'Koin Laut',
+                jawaraTitle: 'DEWA MANCING SAMUDRA',
+                jawaraDesc: 'GILA!! Seluruh penghuni samudra termasuk sang legenda pamungkas IKAN PANTAT berhasil kamu taklukkan! Kamu adalah pemancing sejati Nusantara!',
+                nextBtnText: 'ULANGI PERJALANAN DARI STAGE 1',
+                accentTheme: 'blue',
+                fish: [
+                    { id: 'teri_laut', stage: 5, name: 'TERI LAUT', weightChance: 45, tier: 'common', baseCoins: 30, rarity: 'BIASA', rarityColor: 'text-slate-200 bg-slate-700/60 border-slate-500/40', accentHex: '#93c5fd', tapGain: 5.0, drainPerSec: 21, minKg: 0.02, maxKg: 0.08, intensityLabel: 'KEDUTAN OMBAK KECIL', desc: 'Ikan kecil bergerombol di dekat lambung kapal kayu.' },
+                    { id: 'kembung_laut', stage: 5, name: 'KEMBUNG', weightChance: 42, tier: 'common', baseCoins: 35, rarity: 'BIASA', rarityColor: 'text-sky-200 bg-sky-500/20 border-sky-400/40', accentHex: '#38bdf8', tapGain: 4.7, drainPerSec: 22, minKg: 0.25, maxKg: 0.70, intensityLabel: 'TARIKAN LINCAH PERMUKAAN!', desc: 'Ikan pelagis gesit berstrip biru kehijauan di punggungnya.' },
+                    { id: 'tongkol_laut', stage: 5, name: 'TONGKOL', weightChance: 30, tier: 'uncommon', baseCoins: 58, rarity: 'LUMAYAN', rarityColor: 'text-indigo-300 bg-indigo-500/20 border-indigo-400/40', accentHex: '#818cf8', tapGain: 3.8, drainPerSec: 25.5, minKg: 1.20, maxKg: 4.50, intensityLabel: 'LARI KENCANG MEMBELAH OMBAK!', desc: 'Perenang cepat berbadan torpedo dengan motif gelombang di punggung.' },
+                    { id: 'kakap_merah', stage: 5, name: 'KAKAP MERAH', weightChance: 26, tier: 'uncommon', baseCoins: 68, rarity: 'LUMAYAN', rarityColor: 'text-rose-300 bg-rose-500/20 border-rose-400/40', accentHex: '#fb7185', tapGain: 3.5, drainPerSec: 27, minKg: 2.00, maxKg: 9.00, intensityLabel: 'TARIKAN KARANG LAUT DALAM!', desc: 'Ikan merah menyala bernilai tinggi dari dasar karang laut lepas.' },
+                    { id: 'barakuda_laut', stage: 5, name: 'BARAKUDA', weightChance: 17, tier: 'rare', baseCoins: 105, rarity: 'AGAK LANGKA', rarityColor: 'text-amber-300 bg-amber-500/20 border-amber-400/40', accentHex: '#fbbf24', tapGain: 2.8, drainPerSec: 30.5, minKg: 4.00, maxKg: 14.0, intensityLabel: 'SAMBARAN PEDANG LAUT!!', desc: 'Predator ramping bergigi taring tajam dengan akselerasi mematikan.' },
+                    { id: 'tuna_sirip_biru', stage: 5, name: 'TUNA SIRIP BIRU', weightChance: 13, tier: 'rare', baseCoins: 130, rarity: 'AGAK LANGKA', rarityColor: 'text-cyan-300 bg-cyan-500/20 border-cyan-400/40', accentHex: '#22d3ee', tapGain: 2.5, drainPerSec: 32.5, minKg: 25.0, maxKg: 95.0, intensityLabel: 'TENAGA KUDA SAMUDRA!!', desc: 'Raksasa samudra berotot baja yang menarik senar hingga berdecit!' },
+                    { id: 'hiu_martil', stage: 5, name: 'HIU MARTIL', weightChance: 8, tier: 'rare', baseCoins: 210, rarity: 'LANGKA', rarityColor: 'text-purple-300 bg-purple-500/25 border-purple-400/50', accentHex: '#c084fc', tapGain: 1.95, drainPerSec: 36, minKg: 65.0, maxKg: 210.0, intensityLabel: 'PREDATOR GANAS LAUT LEPAS!!', desc: 'Hiu berkepala palu unik dengan penciuman tajam dan tenaga brutal!' },
+                    { id: 'ikan_pantat', stage: 5, name: 'IKAN PANTAT', weightChance: 4.5, tier: 'boss', baseCoins: 420, rarity: 'BOSS AKHIR MITOS', rarityColor: 'text-pink-200 bg-pink-600/35 border-pink-300/80', accentHex: '#f472b6', tapGain: 1.35, drainPerSec: 42.5, minKg: 88.0, maxKg: 288.0, intensityLabel: 'BOSS AKHIR: IKAN PANTAT!! TAP SECEPAT KILAT!!', desc: 'PENGUASA TERKOCAK & TERKUAT SAMUDRA! Bentuknya gemoy pink-peach, tapi tenaganya bikin jari kram!' }
+                ],
+                rods: [
+                    { id: 's5_r1', level: 1, name: 'Joran Kapal Kayu', shortName: 'Joran Kapal', price: 0, powerMult: 1.0, drainMult: 1.0, colors: ['#451a03', '#78350f', '#b45309', '#fde68a'], desc: 'Joran standar di atas dek kapal kayu (Power 1.0x).' },
+                    { id: 's5_r2', level: 2, name: 'Fiber Laut Dalam', shortName: 'Fiber Laut', price: 160, powerMult: 1.5, drainMult: 0.82, colors: ['#1e3a8a', '#0284c7', '#38bdf8', '#e0f2fe'], desc: 'Batang fiberglass tebal tahan gelombang (Power 1.5x, Senar +22%).' },
+                    { id: 's5_r3', level: 3, name: 'Carbon Jigging', shortName: 'Carbon Jigging', price: 410, powerMult: 2.15, drainMult: 0.65, colors: ['#0f172a', '#4f46e5', '#a855f7', '#f3e8ff'], desc: 'Joran jigging laut dalam penakluk Tuna & Hiu Martil (Power 2.15x, Senar +54%).' },
+                    { id: 's5_r4', level: 4, name: 'Joran Legenda Samudra', shortName: 'Legenda Samudra', price: 920, powerMult: 3.25, drainMult: 0.51, colors: ['#831843', '#db2777', '#fbbf24', '#fef9c3'], desc: 'Joran pamungkas para dewa laut (Power 3.25x, Senar +96%)! Khusus menaklukkan IKAN PANTAT!' }
+                ],
+                baits: [
+                    { id: 's5_b1', name: 'Udang Kupas', shortName: 'Udang Kupas', price: 0, waitRange: [1.7, 3.8], commonMult: 1.0, uncommonMult: 1.0, rareMult: 1.0, bossMult: 1.0, desc: 'Udang kupas segar untuk memancing Teri dan Kembung.' },
+                    { id: 's5_b2', name: 'Cumi Segar', shortName: 'Cumi Segar', price: 130, waitRange: [1.3, 2.9], commonMult: 0.65, uncommonMult: 1.45, rareMult: 1.3, bossMult: 1.15, desc: 'Potongan cumi mengkilap incaran Tongkol & Kakap Merah.' },
+                    { id: 's5_b3', name: 'Ikan Layang', shortName: 'Ikan Layang', price: 320, waitRange: [1.0, 2.2], commonMult: 0.35, uncommonMult: 0.85, rareMult: 2.15, bossMult: 1.75, desc: 'Umpan hidup pemancing laut dalam favorit Barakuda, Tuna & Hiu Martil.' },
+                    { id: 's5_b4', name: 'Umpan Emas Keramat', shortName: 'Emas Keramat', price: 720, waitRange: [0.75, 1.7], commonMult: 0.16, uncommonMult: 0.48, rareMult: 2.15, bossMult: 4.1, desc: 'Umpan keramat berkilau pink-emas yang langsung menggoda IKAN PANTAT!' }
+                ]
+            }
+        };
+
+        /**
+         * ============================================================================
+         * 2. PROCEDURAL WEB AUDIO ENGINE
+         * ============================================================================
+         */
+        class SoundEngine {
+            constructor() {
+                this.ctx = null;
+                this.enabled = true;
+            }
+            init() {
+                if (!this.ctx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (AudioCtx) this.ctx = new AudioCtx();
+                }
+                if (this.ctx && this.ctx.state === 'suspended') {
+                    this.ctx.resume().catch(() => {});
+                }
+            }
+            playTone(freq, type, duration, vol = 0.14, slideTo = null, delay = 0) {
+                if (!this.enabled) return;
+                this.init();
+                if (!this.ctx) return;
+                try {
+                    const now = this.ctx.currentTime + delay;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = type;
+                    osc.frequency.setValueAtTime(freq, now);
+                    if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, now + duration);
+                    gain.gain.setValueAtTime(vol, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + duration);
+                } catch (e) {}
+            }
+            playCast() {
+                this.playTone(300, 'triangle', 0.24, 0.16, 880);
+                this.playTone(170, 'sine', 0.32, 0.18, 70, 0.22);
+            }
+            playBiteAlert() {
+                this.playTone(920, 'square', 0.08, 0.13, 1220, 0);
+                this.playTone(920, 'square', 0.08, 0.13, 1360, 0.10);
+            }
+            playStrikeHit() {
+                this.playTone(230, 'sawtooth', 0.18, 0.2, 680);
+            }
+            playReelTap(progressRatio) {
+                const pitch = 250 + progressRatio * 360;
+                this.playTone(pitch, 'triangle', 0.065, 0.12, pitch * 1.25);
+            }
+            playCatchSuccess(isRare) {
+                const notes = isRare ? [523.25, 659.25, 783.99, 1046.5, 1318.5] : [440, 554.37, 659.25, 880];
+                notes.forEach((n, i) => this.playTone(n, 'triangle', 0.22, 0.16, null, i * 0.085));
+            }
+            playUpgradeBuy() {
+                [587.33, 880, 1174.66].forEach((n, i) => this.playTone(n, 'sine', 0.17, 0.15, null, i * 0.07));
+            }
+            playJawaraFanfare() {
+                const melody = [
+                    { f: 523.25, d: 0.13, t: 0.00 },
+                    { f: 659.25, d: 0.13, t: 0.12 },
+                    { f: 783.99, d: 0.13, t: 0.24 },
+                    { f: 1046.50, d: 0.30, t: 0.38 },
+                    { f: 783.99, d: 0.13, t: 0.70 },
+                    { f: 1046.50, d: 0.50, t: 0.85 }
+                ];
+                melody.forEach(m => this.playTone(m.f, 'triangle', m.d, 0.2, null, m.t));
+            }
+            playFail() {
+                this.playTone(300, 'sawtooth', 0.24, 0.15, 135, 0);
+                this.playTone(210, 'sawtooth', 0.32, 0.15, 90, 0.18);
+            }
+        }
+        const sfx = new SoundEngine();
+
+        /**
+         * ============================================================================
+         * 3. GAME STATE & PERSISTENT STORAGE
+         * ============================================================================
+         */
+        const STORAGE_KEY = 'mancing_pov_5stage_v1';
+
+        function createDefaultStageStateMap() {
+            const map = {};
+            [1, 2, 3, 4, 5].forEach(st => {
+                map[st] = {
+                    coins: 0,
+                    unlockedRods: [0],
+                    equippedRod: 0,
+                    unlockedBaits: [0],
+                    equippedBait: 0,
+                    completed: false
+                };
+            });
+            return map;
+        }
+
+        const GameState = {
+            phase: 'IDLE',
+            currentFish: null,
+            reelProgress: 32,
+            reelDuration: 0,
+            isHoldingReel: false,
+            playerArrowPos: 22,
+            playerArrowVel: 0,
+            fishBoxPos: 45,
+            fishBoxWidth: 26,
+            fishTargetPos: 65,
+            fishBehaviorTimer: 1.2,
+            fishIsTired: false,
+            reelTickSoundTimer: 0,
+            waitTimer: 0,
+            strikeTimer: 0,
+            maxStrikeWindow: 2.4,
+            castAnimProgress: 0,
+            bobberPos: { x: 0.5, y: 0.58 },
+            rodRecoil: 0,
+            lastFrameTime: performance.now(),
+            particles: [],
+            fireflies: Array.from({ length: 24 }, (_, i) => ({
+                x: (i * 0.173) % 1,
+                y: 0.20 + ((i * 0.291) % 0.52),
+                phase: i * 1.3,
+                speed: 0.14 + (i % 5) * 0.04
+            })),
+            seagulls: Array.from({ length: 5 }, (_, i) => ({
+                x: 0.15 + i * 0.18,
+                y: 0.14 + (i % 3) * 0.05,
+                phase: i * 1.6,
+                speed: 0.025 + (i % 3) * 0.008
+            })),
+            shopTab: 'rods',
+            bucketTab: 1,
+            pendingCelebrationStage: 0,
+            activeCelebrationStage: 1,
+            savedData: {
+                totalCaught: 0,
+                currentStage: 1,
+                unlockedStages: [1],
+                species: {},
+                stages: createDefaultStageStateMap()
+            }
+        };
+
+        let els = {};
+        let ctx = null;
+
+        function getStageCfg(stNum = GameState.savedData.currentStage) {
+            return STAGES_CONFIG[stNum] || STAGES_CONFIG[1];
+        }
+        function getStageState(stNum = GameState.savedData.currentStage) {
+            return GameState.savedData.stages[stNum] || GameState.savedData.stages[1];
+        }
+        function getEquippedRod(stNum = GameState.savedData.currentStage) {
+            const cfg = getStageCfg(stNum);
+            const st = getStageState(stNum);
+            return cfg.rods[st.equippedRod] || cfg.rods[0];
+        }
+        function getEquippedBait(stNum = GameState.savedData.currentStage) {
+            const cfg = getStageCfg(stNum);
+            const st = getStageState(stNum);
+            return cfg.baits[st.equippedBait] || cfg.baits[0];
+        }
+        function getWeightedFishList(stNum = GameState.savedData.currentStage) {
+            const cfg = getStageCfg(stNum);
+            const stState = getStageState(stNum);
+            const bait = getEquippedBait(stNum);
+            const isMaxRod = stState.equippedRod === cfg.rods.length - 1;
+
+            const rawList = cfg.fish.map(fish => {
+                let mult = 1.0;
+                if (fish.tier === 'common') mult = bait.commonMult;
+                else if (fish.tier === 'uncommon') mult = bait.uncommonMult;
+                else if (fish.tier === 'rare') mult = bait.rareMult;
+                else if (fish.tier === 'boss') mult = bait.bossMult;
+                return { ...fish, effectiveWeight: fish.weightChance * mult };
+            });
+
+            // Jika sudah memakai joran terakhir (tertinggi) di stage ini, jamin peluang boss minimal 30%
+            if (isMaxRod) {
+                const nonBossTotal = rawList
+                    .filter(f => f.tier !== 'boss')
+                    .reduce((sum, f) => sum + f.effectiveWeight, 0);
+                const bossItems = rawList.filter(f => f.tier === 'boss');
+                const currentBossTotal = bossItems.reduce((sum, f) => sum + f.effectiveWeight, 0);
+
+                if (bossItems.length > 0 && nonBossTotal > 0) {
+                    // Target minimal 30% dari total bobot: W_boss / (W_nonBoss + W_boss) >= 0.30 => W_boss >= (0.30 / 0.70) * W_nonBoss
+                    const minTargetBossWeight = (0.30 / 0.70) * nonBossTotal;
+                    if (currentBossTotal < minTargetBossWeight) {
+                        const scale = minTargetBossWeight / Math.max(0.0001, currentBossTotal);
+                        return rawList.map(f =>
+                            f.tier === 'boss'
+                                ? { ...f, effectiveWeight: f.effectiveWeight * scale }
+                                : f
+                        );
+                    }
+                }
+            }
+
+            return rawList;
+        }
+
+        function loadSaveData() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && typeof parsed === 'object') {
+                        GameState.savedData.totalCaught = Number(parsed.totalCaught) || 0;
+                        GameState.savedData.species = parsed.species && typeof parsed.species === 'object' ? parsed.species : {};
+                        GameState.savedData.unlockedStages = Array.isArray(parsed.unlockedStages) && parsed.unlockedStages.length
+                            ? parsed.unlockedStages.filter(n => [1, 2, 3, 4, 5].includes(n))
+                            : [1];
+                        if (!GameState.savedData.unlockedStages.includes(1)) GameState.savedData.unlockedStages.unshift(1);
+
+                        const cur = Number(parsed.currentStage) || 1;
+                        GameState.savedData.currentStage = GameState.savedData.unlockedStages.includes(cur) ? cur : 1;
+
+                        const defStages = createDefaultStageStateMap();
+                        [1, 2, 3, 4, 5].forEach(st => {
+                            const src = parsed.stages && parsed.stages[st];
+                            if (src && typeof src === 'object') {
+                                defStages[st].coins = Number(src.coins) || 0;
+                                defStages[st].unlockedRods = Array.isArray(src.unlockedRods) && src.unlockedRods.length ? src.unlockedRods : [0];
+                                defStages[st].equippedRod = Number(src.equippedRod) || 0;
+                                defStages[st].unlockedBaits = Array.isArray(src.unlockedBaits) && src.unlockedBaits.length ? src.unlockedBaits : [0];
+                                defStages[st].equippedBait = Number(src.equippedBait) || 0;
+                                defStages[st].completed = Boolean(src.completed);
+                            }
+                        });
+                        GameState.savedData.stages = defStages;
+                    }
+                }
+            } catch (e) {
+                console.warn('Inisialisasi data baru:', e);
+            }
+            GameState.bucketTab = GameState.savedData.currentStage;
+            updateHudUI();
+        }
+
+        function writeSaveData() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(GameState.savedData));
+            } catch (e) {}
+            updateHudUI();
+        }
+
+        function updateHudUI() {
+            const stNum = GameState.savedData.currentStage;
+            const cfg = getStageCfg(stNum);
+            const stState = getStageState(stNum);
+
+            els.hudCoinLabel.textContent = cfg.coinUnit;
+            els.hudCoins.textContent = stState.coins.toLocaleString('id-ID');
+            els.hudTotalCaught.textContent = `${GameState.savedData.totalCaught} Ekor`;
+
+            const discoveredCount = cfg.fish.filter(f => (GameState.savedData.species[f.id]?.count || 0) > 0).length;
+            els.hudSpeciesCount.textContent = discoveredCount;
+            if (els.hudSpeciesTotal) els.hudSpeciesTotal.textContent = cfg.fish.length;
+
+            els.hudRodName.textContent = getEquippedRod(stNum).shortName;
+            els.hudBaitName.textContent = getEquippedBait(stNum).shortName;
+
+            // Render 5-stage quick switcher bar
+            els.stageNavBar.innerHTML = '';
+            [1, 2, 3, 4, 5].forEach(s => {
+                const sCfg = getStageCfg(s);
+                const unlocked = GameState.savedData.unlockedStages.includes(s);
+                const active = s === stNum;
+                const btn = document.createElement('button');
+                btn.className = active
+                    ? 'px-2.5 py-1 rounded-lg text-[10px] sm:text-xs font-black bg-amber-400 text-slate-950 shadow transition shrink-0 cursor-pointer'
+                    : (unlocked
+                        ? 'px-2.5 py-1 rounded-lg text-[10px] sm:text-xs font-bold text-slate-300 hover:bg-slate-800 transition shrink-0 cursor-pointer'
+                        : 'px-2.5 py-1 rounded-lg text-[10px] sm:text-xs font-bold text-slate-500 transition shrink-0 cursor-pointer');
+                btn.textContent = unlocked ? sCfg.shortNav : `S${s} 🔒`;
+                btn.addEventListener('click', () => {
+                    if (!unlocked) {
+                        const prevTotal = getStageCfg(s - 1).fish.length;
+                        els.controlHint.textContent = `Tangkap semua ${prevTotal} item di Stage ${s - 1} untuk membuka ${sCfg.name}!`;
+                        return;
+                    }
+                    sfx.playReelTap(0.8);
+                    switchStage(s);
+                });
+                els.stageNavBar.appendChild(btn);
+            });
+        }
+
+        function switchStage(targetStage) {
+            if (!GameState.savedData.unlockedStages.includes(targetStage)) return;
+            GameState.savedData.currentStage = targetStage;
+            GameState.bucketTab = targetStage;
+            writeSaveData();
+            setGamePhase('IDLE');
+        }
+
+        /**
+         * ============================================================================
+         * 4. MEKANIK MEMANCING & STATE MACHINE
+         * ============================================================================
+         */
+        function rollRandomFish() {
+            const weighted = getWeightedFishList();
+            const totalW = weighted.reduce((acc, f) => acc + f.effectiveWeight, 0);
+            let r = Math.random() * totalW;
+            for (const f of weighted) {
+                if (r < f.effectiveWeight) return f;
+                r -= f.effectiveWeight;
+            }
+            return weighted[0];
+        }
+
+        function setGamePhase(newPhase) {
+            GameState.phase = newPhase;
+            GameState.isHoldingReel = false;
+            const stNum = GameState.savedData.currentStage;
+            const cfg = getStageCfg(stNum);
+
+            els.wrapper.classList.remove('shake-light', 'shake-heavy');
+            els.btnCast.classList.add('hidden');
+            els.btnCancel.classList.add('hidden');
+            els.strikeContainer.classList.add('hidden');
+            els.strikeContainer.classList.remove('flex');
+            els.reelHud.classList.add('hidden');
+            els.btnReel.classList.add('hidden');
+
+            if (newPhase === 'IDLE') {
+                els.btnCast.classList.remove('hidden');
+                els.controlHint.textContent = `Stage ${stNum}: ${cfg.name} (${cfg.coinUnit} terpisah per stage)`;
+            } else if (newPhase === 'CASTING') {
+                els.controlHint.textContent = `Melempar kail dengan ${getEquippedRod(stNum).name}...`;
+            } else if (newPhase === 'WAITING') {
+                els.btnCancel.classList.remove('hidden');
+                els.controlHint.textContent = `Umpan ${getEquippedBait(stNum).name} terpasang — Tunggu pelampung tenggelam...`;
+            } else if (newPhase === 'BITING') {
+                els.wrapper.classList.add('shake-light');
+                els.strikeContainer.classList.remove('hidden');
+                els.strikeContainer.classList.add('flex');
+                els.controlHint.textContent = 'Tekan tombol STRIKE! sekarang juga!';
+            } else if (newPhase === 'REELING') {
+                const isHeavy = GameState.currentFish && (GameState.currentFish.tier === 'boss' || GameState.currentFish.tier === 'rare');
+                els.wrapper.classList.add(isHeavy ? 'shake-heavy' : 'shake-light');
+                els.reelHud.classList.remove('hidden');
+                els.btnReel.classList.remove('hidden');
+                els.reelIntensityLabel.textContent = GameState.currentFish.intensityLabel;
+                els.controlHint.textContent = `Joran: ${getEquippedRod(stNum).name} — Tahan & lepas agar panah tetap di kotak ikan!`;
+                updateReelUI();
+            }
+        }
+
+        function startCast() {
+            if (GameState.phase !== 'IDLE') return;
+            sfx.playCast();
+            GameState.castAnimProgress = 0;
+            GameState.bobberPos = {
+                x: 0.43 + Math.random() * 0.14,
+                y: 0.56 + Math.random() * 0.08
+            };
+            const bait = getEquippedBait();
+            const [minW, maxW] = bait.waitRange;
+            GameState.waitTimer = minW + Math.random() * (maxW - minW);
+            setGamePhase('CASTING');
+        }
+
+        function triggerBite() {
+            GameState.currentFish = rollRandomFish();
+            GameState.strikeTimer = GameState.maxStrikeWindow;
+            spawnSplashParticles(GameState.bobberPos.x * window.innerWidth, GameState.bobberPos.y * window.innerHeight, 14);
+            sfx.playBiteAlert();
+            setGamePhase('BITING');
+        }
+
+        function confirmStrike() {
+            if (GameState.phase !== 'BITING') return;
+            sfx.playStrikeHit();
+            const rod = getEquippedRod();
+            const fish = GameState.currentFish;
+
+            GameState.reelProgress = 32;
+            GameState.reelDuration = 0;
+            GameState.isHoldingReel = false;
+            GameState.playerArrowPos = 22;
+            GameState.playerArrowVel = 0;
+            // Lebar kotak ikan menyusut tajam sesuai kelangkaan ikan (makin langka makin sempit)
+            const baseWidthByTier = { common: 30, uncommon: 21, rare: 13, boss: 8 };
+            const baseW = baseWidthByTier[fish.tier] || 20;
+            const rodBonus = fish.tier === 'boss' ? (rod.level - 1) * 1.2 : (rod.level - 1) * 2.2;
+            GameState.fishBoxWidth = Math.max(6, Math.min(38, Math.round(baseW + rodBonus)));
+            GameState.fishBoxPos = 45;
+            GameState.fishTargetPos = 68;
+            GameState.fishIsTired = false;
+            GameState.fishBehaviorTimer = 1.1;
+
+            GameState.rodRecoil = 1.0;
+            spawnSplashParticles(GameState.bobberPos.x * window.innerWidth, GameState.bobberPos.y * window.innerHeight, 22);
+            setGamePhase('REELING');
+        }
+
+        function setReelHolding(holding) {
+            if (GameState.phase !== 'REELING') return;
+            GameState.isHoldingReel = holding;
+            if (holding) {
+                els.btnReel.classList.add('pressed');
+            } else {
+                els.btnReel.classList.remove('pressed');
+            }
+        }
+
+        function updateReelUI() {
+            els.reelProgressFill.style.width = `${Math.max(0, Math.min(100, GameState.reelProgress))}%`;
+
+            // Update posisi kotak ikan & panah kecil pemain
+            const halfW = GameState.fishBoxWidth / 2;
+            const boxLeft = Math.max(0, Math.min(100 - GameState.fishBoxWidth, GameState.fishBoxPos - halfW));
+            els.fishZoneBox.style.left = `${boxLeft}%`;
+            els.fishZoneBox.style.width = `${GameState.fishBoxWidth}%`;
+            els.playerArrowMarker.style.left = `${Math.max(2, Math.min(98, GameState.playerArrowPos))}%`;
+
+            const isInside = Math.abs(GameState.playerArrowPos - GameState.fishBoxPos) <= halfW;
+
+            if (GameState.fishIsTired) {
+                els.reelStateBadge.textContent = 'IKAN LELAH (DIAM)';
+                els.reelStateBadge.className = 'text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full bg-emerald-500/25 text-emerald-300 border border-emerald-400/60';
+                els.fishZoneBox.className = isInside
+                    ? 'absolute top-1 bottom-1 rounded-xl bg-emerald-400/50 border-2 border-emerald-300 shadow-[0_0_18px_rgba(52,211,153,0.75)] flex items-center justify-center'
+                    : 'absolute top-1 bottom-1 rounded-xl bg-sky-400/35 border-2 border-sky-300 shadow-[0_0_12px_rgba(56,189,248,0.45)] flex items-center justify-center';
+            } else {
+                els.reelStateBadge.textContent = 'IKAN AGRESIF!';
+                els.reelStateBadge.className = 'text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full bg-rose-500/25 text-rose-300 border border-rose-400/60';
+                els.fishZoneBox.className = isInside
+                    ? 'absolute top-1 bottom-1 rounded-xl bg-emerald-400/45 border-2 border-emerald-300 shadow-[0_0_16px_rgba(52,211,153,0.65)] flex items-center justify-center'
+                    : 'absolute top-1 bottom-1 rounded-xl bg-amber-400/35 border-2 border-amber-300 shadow-[0_0_14px_rgba(251,191,36,0.45)] flex items-center justify-center';
+            }
+
+            if (GameState.reelProgress < 25) {
+                els.reelProgressFill.className = 'h-full rounded-lg bg-gradient-to-r from-red-600 to-rose-400 transition-all duration-75';
+            } else if (GameState.reelProgress < 65) {
+                els.reelProgressFill.className = 'h-full rounded-lg bg-gradient-to-r from-amber-500 to-yellow-300 transition-all duration-75';
+            } else {
+                els.reelProgressFill.className = 'h-full rounded-lg bg-gradient-to-r from-emerald-500 to-teal-300 transition-all duration-75';
+            }
+        }
+
+        function handleFishEscaped(reason) {
+            sfx.playFail();
+            setGamePhase('IDLE');
+            els.controlHint.textContent = reason;
+        }
+
+        function completeCatch() {
+            setGamePhase('RESULT');
+            const fish = GameState.currentFish;
+            const stNum = fish.stage;
+            const cfg = getStageCfg(stNum);
+            const stState = getStageState(stNum);
+
+            const weightVal = (fish.minKg + Math.random() * (fish.maxKg - fish.minKg)).toFixed(2);
+            const sizeRatio = (parseFloat(weightVal) - fish.minKg) / Math.max(0.01, (fish.maxKg - fish.minKg));
+            const earnedCoins = Math.max(1, Math.round(fish.baseCoins * (1 + sizeRatio * 0.22)));
+
+            const isRare = fish.tier === 'rare' || fish.tier === 'boss';
+            sfx.playCatchSuccess(isRare);
+
+            const prevRec = GameState.savedData.species[fish.id];
+            const isFirstDiscovery = !prevRec || prevRec.count === 0;
+            GameState.savedData.totalCaught += 1;
+            stState.coins += earnedCoins;
+            GameState.savedData.species[fish.id] = {
+                count: (prevRec?.count || 0) + 1,
+                bestKg: Math.max(prevRec?.bestKg || 0, parseFloat(weightVal))
+            };
+
+            // Check if all species/items in this stage are caught
+            GameState.pendingCelebrationStage = 0;
+            const allStageItemsCaught = cfg.fish.every(f => (GameState.savedData.species[f.id]?.count || 0) > 0);
+            if (allStageItemsCaught && !stState.completed) {
+                stState.completed = true;
+                if (stNum < 5 && !GameState.savedData.unlockedStages.includes(stNum + 1)) {
+                    GameState.savedData.unlockedStages.push(stNum + 1);
+                }
+                GameState.pendingCelebrationStage = stNum;
+            }
+            writeSaveData();
+
+            const weighted = getWeightedFishList(stNum);
+            const totalW = weighted.reduce((s, x) => s + x.effectiveWeight, 0);
+            const curItem = weighted.find(x => x.id === fish.id) || { effectiveWeight: fish.weightChance };
+            const pct = ((curItem.effectiveWeight / totalW) * 100).toFixed(1);
+
+            els.resultBadge.textContent = isFirstDiscovery ? 'SPESIES BARU DITEMUKAN!' : `${fish.rarity} • +${earnedCoins} KOIN`;
+            els.resultBadge.className = `inline-block px-3.5 py-1 rounded-full text-xs font-black uppercase tracking-widest mb-3 border ${fish.rarityColor}`;
+            els.resultTitle.textContent = fish.name;
+            els.resultTitle.style.color = fish.accentHex;
+            els.resultSubtitle.textContent = `Peluang Muncul: ${pct}% • ${fish.rarity}`;
+            els.resultWeight.textContent = `${weightVal} kg`;
+            els.resultTaps.textContent = `${GameState.reelDuration.toFixed(1)} dtk`;
+            els.resultCoins.textContent = `+${earnedCoins} Koin`;
+            els.resultDesc.textContent = `"${fish.desc}"`;
+
+            if (fish.tier === 'boss') {
+                els.resultPreviewBox.classList.add('boss-aura-box');
+            } else {
+                els.resultPreviewBox.classList.remove('boss-aura-box');
+            }
+
+            const prevCanvas = document.getElementById('fishPreviewCanvas');
+            drawFishArtwork(prevCanvas.getContext('2d'), fish.id, prevCanvas.width, prevCanvas.height, fish.tier === 'boss');
+            els.resultModal.classList.remove('hidden');
+        }
+
+        function showCelebrationModal(stNum) {
+            GameState.activeCelebrationStage = stNum;
+            const cfg = getStageCfg(stNum);
+            const stState = getStageState(stNum);
+            const totalItems = cfg.fish.length;
+            sfx.playJawaraFanfare();
+
+            els.jawaraPill.textContent = `KOLEKSI STAGE ${stNum} LENGKAP (${totalItems}/${totalItems})!`;
+            els.jawaraTitle.textContent = cfg.jawaraTitle;
+            els.jawaraDesc.textContent = cfg.jawaraDesc;
+            els.jawaraTotalFish.textContent = `${GameState.savedData.totalCaught} Ekor`;
+            els.jawaraCoinsLabel.textContent = `Saldo ${cfg.coinUnit}`;
+            els.jawaraTotalCoins.textContent = `${stState.coins.toLocaleString('id-ID')} ${cfg.coinUnit}`;
+            els.btnGoNextStage.textContent = cfg.nextBtnText;
+
+            els.jawaraModal.classList.remove('hidden');
+        }
+
+        /**
+         * ============================================================================
+         * 5. PROCEDURAL ARTWORK GENERATOR UNTUK 40 SPESIES + SEMPAK NYANGKUT
+         * ============================================================================
+         */
+        function drawFishArtwork(fCtx, fishId, w, h, hasBossAura = false) {
+            fCtx.clearRect(0, 0, w, h);
+            fCtx.save();
+            fCtx.translate(w / 2, h / 2);
+
+            // Aura khusus Boss di kanvas preview & ember koleksi
+            if (hasBossAura) {
+                const auraGrad = fCtx.createRadialGradient(0, 0, 8, 0, 0, Math.min(w, h) * 0.48);
+                auraGrad.addColorStop(0, 'rgba(253, 224, 71, 0.55)');
+                auraGrad.addColorStop(0.55, 'rgba(244, 63, 94, 0.38)');
+                auraGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+                fCtx.fillStyle = auraGrad;
+                fCtx.beginPath();
+                fCtx.arc(0, 0, Math.min(w, h) * 0.48, 0, Math.PI * 2);
+                fCtx.fill();
+            }
+
+            const scale = Math.min(w / 176, h / 128);
+            fCtx.scale(scale, scale);
+
+            // Custom Common Item: SEMPAK NYANGKUT (Stage 1)
+            if (fishId === 'sempak_nyangkut') {
+                fCtx.save();
+                fCtx.rotate(-0.14);
+
+                // Briefs main body (white-blue striped soggy underwear)
+                const briefGrad = fCtx.createLinearGradient(0, -26, 0, 28);
+                briefGrad.addColorStop(0, '#e0f2fe');
+                briefGrad.addColorStop(0.55, '#bae6fd');
+                briefGrad.addColorStop(1, '#7dd3fc');
+                fCtx.fillStyle = briefGrad;
+                fCtx.beginPath();
+                fCtx.moveTo(-42, -22);
+                fCtx.lineTo(42, -22);
+                fCtx.lineTo(44, -4);
+                fCtx.quadraticCurveTo(22, 6, 14, 28);
+                fCtx.lineTo(-14, 28);
+                fCtx.quadraticCurveTo(-22, 6, -44, -4);
+                fCtx.closePath();
+                fCtx.fill();
+
+                // Elastic waistband
+                fCtx.fillStyle = '#1d4ed8';
+                fCtx.fillRect(-42, -24, 84, 8);
+                fCtx.fillStyle = '#facc15';
+                fCtx.fillRect(-42, -20, 84, 2.2);
+
+                // Horizontal stripes & seam lines
+                fCtx.fillStyle = 'rgba(2, 132, 199, 0.32)';
+                fCtx.fillRect(-40, -10, 80, 4);
+                fCtx.fillRect(-30, 0, 60, 4);
+
+                fCtx.strokeStyle = '#0369a1';
+                fCtx.lineWidth = 2.2;
+                fCtx.beginPath();
+                fCtx.moveTo(-44, -4);
+                fCtx.quadraticCurveTo(-22, 6, -14, 28);
+                fCtx.moveTo(44, -4);
+                fCtx.quadraticCurveTo(22, 6, 14, 28);
+                fCtx.moveTo(0, -16);
+                fCtx.lineTo(0, 14);
+                fCtx.stroke();
+
+                // Soggy water droplets dripping from bottom
+                fCtx.fillStyle = '#38bdf8';
+                [[-10, 35], [11, 37], [0, 41]].forEach(([dx, dy]) => {
+                    fCtx.beginPath();
+                    fCtx.arc(dx, dy, 2.6, 0, Math.PI * 2);
+                    fCtx.fill();
+                });
+
+                fCtx.restore();
+                fCtx.restore();
+                return;
+            }
+
+            // Custom Common Item: CELANA MAS RUSDI (Stage 2)
+            if (fishId === 'celana_mas_rusdi') {
+                fCtx.save();
+                fCtx.rotate(0.1);
+
+                // Celana panjang / kolor santai kotak-kotak khas warga
+                const pantsGrad = fCtx.createLinearGradient(0, -34, 0, 36);
+                pantsGrad.addColorStop(0, '#92400e');
+                pantsGrad.addColorStop(0.5, '#b45309');
+                pantsGrad.addColorStop(1, '#78350f');
+                fCtx.fillStyle = pantsGrad;
+
+                // Bentuk pinggang & dua kaki celana
+                fCtx.beginPath();
+                fCtx.moveTo(-28, -32);
+                fCtx.lineTo(28, -32);
+                fCtx.lineTo(36, 34);
+                fCtx.lineTo(8, 34);
+                fCtx.lineTo(0, -4);
+                fCtx.lineTo(-8, 34);
+                fCtx.lineTo(-36, 34);
+                fCtx.closePath();
+                fCtx.fill();
+
+                // Motif kotak-kotak sarung/celana santai
+                fCtx.strokeStyle = 'rgba(254, 240, 138, 0.35)';
+                fCtx.lineWidth = 2;
+                [-18, -6, 6, 18].forEach(lx => {
+                    fCtx.beginPath();
+                    fCtx.moveTo(lx, -30);
+                    fCtx.lineTo(lx * 1.15, 32);
+                    fCtx.stroke();
+                });
+                [-18, -4, 10, 24].forEach(ly => {
+                    fCtx.beginPath();
+                    fCtx.moveTo(-32, ly);
+                    fCtx.lineTo(32, ly);
+                    fCtx.stroke();
+                });
+
+                // Karet pinggang & tali kolor putih
+                fCtx.fillStyle = '#451a03';
+                fCtx.fillRect(-28, -34, 56, 7);
+                fCtx.strokeStyle = '#f8fafc';
+                fCtx.lineWidth = 2.2;
+                fCtx.lineCap = 'round';
+                fCtx.beginPath();
+                fCtx.moveTo(-2, -28);
+                fCtx.quadraticCurveTo(-8, -16, -4, -10);
+                fCtx.moveTo(2, -28);
+                fCtx.quadraticCurveTo(9, -15, 5, -9);
+                fCtx.stroke();
+
+                // Tetesan air kali
+                fCtx.fillStyle = '#fde047';
+                [[-22, 41], [22, 42], [-14, 45]].forEach(([dx, dy]) => {
+                    fCtx.beginPath();
+                    fCtx.arc(dx, dy, 2.4, 0, Math.PI * 2);
+                    fCtx.fill();
+                });
+
+                fCtx.restore();
+                fCtx.restore();
+                return;
+            }
+
+            // Special Boss: IKAN PANTAT (Comedic plump peach-pink butt-shaped boss fish!)
+            if (fishId === 'ikan_pantat') {
+                // Tail fin
+                fCtx.fillStyle = '#f472b6';
+                fCtx.beginPath();
+                fCtx.moveTo(-42, 0);
+                fCtx.lineTo(-68, -22);
+                fCtx.lineTo(-56, 0);
+                fCtx.lineTo(-68, 22);
+                fCtx.closePath();
+                fCtx.fill();
+
+                // Top & bottom little fins
+                fCtx.fillStyle = '#fb7185';
+                fCtx.beginPath(); fCtx.moveTo(-6, -28); fCtx.lineTo(8, -42); fCtx.lineTo(18, -26); fCtx.closePath(); fCtx.fill();
+                fCtx.beginPath(); fCtx.moveTo(-4, 28); fCtx.lineTo(8, 40); fCtx.lineTo(16, 26); fCtx.closePath(); fCtx.fill();
+
+                // Plump double-cheek peach-pink body (shaped like a cute butt!)
+                const grad = fCtx.createRadialGradient(8, -6, 8, 4, 0, 52);
+                grad.addColorStop(0, '#fbcfe8');
+                grad.addColorStop(0.55, '#f9a8d4');
+                grad.addColorStop(1, '#db2777');
+                fCtx.fillStyle = grad;
+
+                // Upper cheek lobe
+                fCtx.beginPath();
+                fCtx.ellipse(-10, -14, 34, 21, -0.15, 0, Math.PI * 2);
+                fCtx.fill();
+                // Lower cheek lobe
+                fCtx.beginPath();
+                fCtx.ellipse(-10, 14, 34, 21, 0.15, 0, Math.PI * 2);
+                fCtx.fill();
+                // Front head merge
+                fCtx.beginPath();
+                fCtx.ellipse(18, 0, 32, 26, 0, 0, Math.PI * 2);
+                fCtx.fill();
+
+                // Center crease line between the two cheeks
+                fCtx.strokeStyle = '#9d174d';
+                fCtx.lineWidth = 3.2;
+                fCtx.lineCap = 'round';
+                fCtx.beginPath();
+                fCtx.moveTo(-42, 0);
+                fCtx.quadraticCurveTo(-18, -3, -2, 0);
+                fCtx.stroke();
+
+                // Googly funny eyes & thick pouty lips
+                fCtx.fillStyle = '#ffffff';
+                fCtx.beginPath(); fCtx.arc(32, -8, 7, 0, Math.PI * 2); fCtx.fill();
+                fCtx.fillStyle = '#0f172a';
+                fCtx.beginPath(); fCtx.arc(34, -8, 3.5, 0, Math.PI * 2); fCtx.fill();
+
+                // Pouty kissy lips
+                fCtx.fillStyle = '#e11d48';
+                fCtx.beginPath(); fCtx.ellipse(48, 3, 6, 4.5, 0.2, 0, Math.PI * 2); fCtx.fill();
+                fCtx.beginPath(); fCtx.ellipse(47, 9, 5.5, 4, -0.2, 0, Math.PI * 2); fCtx.fill();
+
+                // Rosy blush
+                fCtx.fillStyle = 'rgba(244, 63, 94, 0.45)';
+                fCtx.beginPath(); fCtx.ellipse(22, 6, 7, 4, 0, 0, Math.PI * 2); fCtx.fill();
+
+                fCtx.restore();
+                return;
+            }
+
+            // Pleco / Sapu-Sapu variants (Got vs Kali)
+            if (fishId === 'sapu_sapu_got' || fishId === 'sapu_sapu_kali') {
+                const isGot = fishId === 'sapu_sapu_got';
+                const cTop = isGot ? '#1c1917' : '#78350f';
+                const cMid = isGot ? '#44403c' : '#b45309';
+                const cBot = isGot ? '#78716c' : '#fde68a';
+
+                // Large sail dorsal fin
+                fCtx.fillStyle = cMid;
+                fCtx.beginPath();
+                fCtx.moveTo(-14, -12);
+                fCtx.lineTo(-4, -36);
+                fCtx.lineTo(24, -14);
+                fCtx.closePath();
+                fCtx.fill();
+
+                // Armored pleco body (flat belly, arched back)
+                const grad = fCtx.createLinearGradient(0, -18, 0, 16);
+                grad.addColorStop(0, cTop);
+                grad.addColorStop(0.65, cMid);
+                grad.addColorStop(1, cBot);
+                fCtx.fillStyle = grad;
+                fCtx.beginPath();
+                fCtx.moveTo(52, 12);
+                fCtx.quadraticCurveTo(32, -20, -46, -6);
+                fCtx.lineTo(-50, 12);
+                fCtx.closePath();
+                fCtx.fill();
+
+                // Tail fin
+                fCtx.fillStyle = cTop;
+                fCtx.beginPath();
+                fCtx.moveTo(-48, -4);
+                fCtx.lineTo(-70, -18);
+                fCtx.lineTo(-64, 14);
+                fCtx.lineTo(-48, 12);
+                fCtx.closePath();
+                fCtx.fill();
+
+                // Armored scute spots
+                fCtx.fillStyle = isGot ? 'rgba(214,211,209,0.28)' : 'rgba(254,240,138,0.45)';
+                [-26, -12, 2, 16].forEach((sx, idx) => {
+                    fCtx.beginPath();
+                    fCtx.arc(sx, -2 + (idx % 2) * 5, 3.2, 0, Math.PI * 2);
+                    fCtx.fill();
+                });
+
+                // Sucker mouth & eye
+                fCtx.fillStyle = '#fbbf24';
+                fCtx.beginPath(); fCtx.arc(32, -2, 3.8, 0, Math.PI * 2); fCtx.fill();
+                fCtx.fillStyle = '#090d16';
+                fCtx.beginPath(); fCtx.arc(33, -2, 1.8, 0, Math.PI * 2); fCtx.fill();
+
+                fCtx.restore();
+                return;
+            }
+
+            // Buaya Muara Rawa
+            if (fishId === 'buaya_muara_id') {
+                fCtx.fillStyle = '#14532d';
+                fCtx.beginPath(); fCtx.moveTo(-24, 0); fCtx.lineTo(-78, -14); fCtx.lineTo(-68, 0); fCtx.lineTo(-78, 14); fCtx.closePath(); fCtx.fill();
+                fCtx.fillStyle = '#166534';
+                fCtx.beginPath(); fCtx.ellipse(-2, 2, 42, 17, 0, 0, Math.PI * 2); fCtx.fill();
+                // Upper & lower snout
+                fCtx.fillStyle = '#15803d';
+                fCtx.beginPath(); fCtx.moveTo(26, -8); fCtx.lineTo(76, -12); fCtx.lineTo(74, -1); fCtx.lineTo(30, 2); fCtx.closePath(); fCtx.fill();
+                fCtx.fillStyle = '#14532d';
+                fCtx.beginPath(); fCtx.moveTo(28, 5); fCtx.lineTo(72, 11); fCtx.lineTo(68, 17); fCtx.lineTo(26, 13); fCtx.closePath(); fCtx.fill();
+                // Teeth
+                fCtx.fillStyle = '#f8fafc';
+                for (let tx = 38; tx <= 68; tx += 7) {
+                    fCtx.beginPath(); fCtx.moveTo(tx, 0); fCtx.lineTo(tx + 2.5, 5); fCtx.lineTo(tx + 5, 0); fCtx.fill();
+                }
+                fCtx.fillStyle = '#facc15';
+                fCtx.beginPath(); fCtx.arc(32, -10, 4.8, 0, Math.PI * 2); fCtx.fill();
+                fCtx.restore();
+                return;
+            }
+
+            // Eel / Sidat / Belut variants
+            if (['belut_got', 'sidat_kali', 'belut_rawa_purba'].includes(fishId)) {
+                const bodyCol = fishId === 'sidat_kali' ? '#312e81' : (fishId === 'belut_rawa_purba' ? '#713f12' : '#57534e');
+                const bellyCol = fishId === 'sidat_kali' ? '#818cf8' : '#fbbf24';
+                fCtx.strokeStyle = bodyCol;
+                fCtx.lineWidth = 15;
+                fCtx.lineCap = 'round';
+                fCtx.beginPath();
+                fCtx.moveTo(-60, 10);
+                fCtx.bezierCurveTo(-24, -24, 14, 24, 52, -4);
+                fCtx.stroke();
+
+                fCtx.strokeStyle = bellyCol;
+                fCtx.lineWidth = 5.5;
+                fCtx.beginPath();
+                fCtx.moveTo(-58, 12);
+                fCtx.bezierCurveTo(-24, -20, 14, 26, 50, -2);
+                fCtx.stroke();
+
+                fCtx.fillStyle = '#fef08a';
+                fCtx.beginPath(); fCtx.arc(50, -6, 3.4, 0, Math.PI * 2); fCtx.fill();
+                fCtx.restore();
+                return;
+            }
+
+            // Kecebong Raksasa
+            if (fishId === 'kecebong_raksasa') {
+                fCtx.strokeStyle = '#84cc16';
+                fCtx.lineWidth = 8;
+                fCtx.lineCap = 'round';
+                fCtx.beginPath();
+                fCtx.moveTo(-14, 2);
+                fCtx.quadraticCurveTo(-42, -14, -66, 6);
+                fCtx.stroke();
+
+                const grad = fCtx.createRadialGradient(16, -4, 6, 12, 0, 32);
+                grad.addColorStop(0, '#bef264');
+                grad.addColorStop(1, '#3f6212');
+                fCtx.fillStyle = grad;
+                fCtx.beginPath();
+                fCtx.ellipse(14, 0, 30, 22, 0, 0, Math.PI * 2);
+                fCtx.fill();
+
+                fCtx.fillStyle = '#fef08a';
+                fCtx.beginPath(); fCtx.arc(28, -9, 5.5, 0, Math.PI * 2); fCtx.fill();
+                fCtx.fillStyle = '#0f172a';
+                fCtx.beginPath(); fCtx.arc(29, -9, 2.8, 0, Math.PI * 2); fCtx.fill();
+                fCtx.restore();
+                return;
+            }
+
+            // Catfish / Lele / Baung / Patin / Tapah variants (with whiskers)
+            if (['lele_got', 'baung_kali', 'patin_waduk', 'lele_lembat', 'tapah_rawa'].includes(fishId)) {
+                const palettes = {
+                    lele_got: ['#292524', '#57534e', '#d6d3d1'],
+                    baung_kali: ['#713f12', '#ca8a04', '#fef08a'],
+                    patin_waduk: ['#334155', '#cbd5e1', '#f8fafc'],
+                    lele_lembat: ['#1c1917', '#44403c', '#a8a29e'],
+                    tapah_rawa: ['#3b0764', '#6b21a8', '#e9d5ff']
+                };
+                const [c1, c2, c3] = palettes[fishId];
+                const grad = fCtx.createLinearGradient(0, -22, 0, 22);
+                grad.addColorStop(0, c1); grad.addColorStop(0.55, c2); grad.addColorStop(1, c3);
+
+                fCtx.fillStyle = grad;
+                fCtx.beginPath();
+                fCtx.ellipse(2, 0, 54, 20, 0, 0, Math.PI * 2);
+                fCtx.fill();
+
+                // Tail
+                fCtx.fillStyle = c1;
+                fCtx.beginPath();
+                fCtx.moveTo(-48, 0); fCtx.lineTo(-70, -18); fCtx.lineTo(-60, 0); fCtx.lineTo(-70, 18);
+                fCtx.closePath();
+                fCtx.fill();
+
+                // Dorsal fin
+                fCtx.beginPath();
+                fCtx.moveTo(0, -18); fCtx.lineTo(10, -35); fCtx.lineTo(20, -17);
+                fCtx.closePath();
+                fCtx.fill();
+
+                // Whiskers
+                fCtx.strokeStyle = c3;
+                fCtx.lineWidth = 2.4;
+                fCtx.beginPath(); fCtx.moveTo(46, 4); fCtx.quadraticCurveTo(72, 16, 60, 32); fCtx.stroke();
+                fCtx.beginPath(); fCtx.moveTo(48, -1); fCtx.quadraticCurveTo(76, -10, 68, 10); fCtx.stroke();
+
+                fCtx.fillStyle = '#facc15';
+                fCtx.beginPath(); fCtx.arc(38, -5, 4.2, 0, Math.PI * 2); fCtx.fill();
+                fCtx.restore();
+                return;
+            }
+
+            // Hammerhead Shark (Hiu Martil)
+            if (fishId === 'hiu_martil') {
+                const grad = fCtx.createLinearGradient(0, -26, 0, 26);
+                grad.addColorStop(0, '#1e293b'); grad.addColorStop(0.58, '#64748b'); grad.addColorStop(0.62, '#f8fafc'); grad.addColorStop(1, '#cbd5e1');
+                fCtx.fillStyle = grad;
+                fCtx.beginPath();
+                fCtx.moveTo(58, 2); fCtx.quadraticCurveTo(18, -24, -48, -10); fCtx.lineTo(-48, 12); fCtx.quadraticCurveTo(18, 22, 58, 2);
+                fCtx.closePath();
+                fCtx.fill();
+
+                // Hammer head T-bar
+                fCtx.fillStyle = '#334155';
+                fCtx.beginPath();
+                fCtx.roundRect(46, -22, 16, 44, 6);
+                fCtx.fill();
+
+                // Dorsal & tail fins
+                fCtx.fillStyle = '#1e293b';
+                fCtx.beginPath(); fCtx.moveTo(-4, -16); fCtx.lineTo(14, -44); fCtx.lineTo(24, -14); fCtx.closePath(); fCtx.fill();
+                fCtx.beginPath(); fCtx.moveTo(-46, 0); fCtx.lineTo(-74, -28); fCtx.lineTo(-58, 0); fCtx.lineTo(-68, 22); fCtx.closePath(); fCtx.fill();
+
+                fCtx.fillStyle = '#facc15';
+                fCtx.beginPath(); fCtx.arc(54, -17, 3.5, 0, Math.PI * 2); fCtx.fill();
+                fCtx.beginPath(); fCtx.arc(54, 17, 3.5, 0, Math.PI * 2); fCtx.fill();
+                fCtx.restore();
+                return;
+            }
+
+            // General Fish Renderer (Slender, Medium, Deep-Bodied, Predator)
+            const shapeConfigs = {
+                // Slender small fish
+                guppy_got: { rx: 38, ry: 12, c1: '#2563eb', c2: '#93c5fd', c3: '#f472b6', tailW: 22 },
+                cere_got: { rx: 36, ry: 10, c1: '#0284c7', c2: '#e0f2fe', c3: '#bae6fd', tailW: 16 },
+                wader_cakul: { rx: 42, ry: 12, c1: '#65a30d', c2: '#ecfccb', c3: '#bef264', tailW: 18 },
+                uceng_kali: { rx: 44, ry: 10, c1: '#a16207', c2: '#fde68a', c3: '#fef3c7', tailW: 17 },
+                teri_laut: { rx: 40, ry: 10, c1: '#1d4ed8', c2: '#dbeafe', c3: '#93c5fd', tailW: 16 },
+                kembung_laut: { rx: 48, ry: 16, c1: '#0369a1', c2: '#e0f2fe', c3: '#38bdf8', tailW: 20 },
+                tongkol_laut: { rx: 54, ry: 18, c1: '#1e1b4b', c2: '#94a3b8', c3: '#f8fafc', tailW: 22 },
+                barakuda_laut: { rx: 62, ry: 12, c1: '#334155', c2: '#cbd5e1', c3: '#64748b', tailW: 22 },
+                hampala_kali: { rx: 54, ry: 19, c1: '#b45309', c2: '#fcd34d', c3: '#f5f5f4', tailW: 22 },
+                toman_waduk: { rx: 58, ry: 17, c1: '#1e3a8a', c2: '#3b82f6', c3: '#dbeafe', tailW: 20 },
+                gabus_got_mutan: { rx: 56, ry: 18, c1: '#4c0519', c2: '#be123c', c3: '#fecdd3', tailW: 20 },
+                gabus_rawa_hitam: { rx: 56, ry: 17, c1: '#090d16', c2: '#1e293b', c3: '#64748b', tailW: 20 },
+                arapaima_waduk: { rx: 62, ry: 18, c1: '#7f1d1d', c2: '#dc2626', c3: '#fca5a5', tailW: 20 },
+                tuna_sirip_biru: { rx: 58, ry: 23, c1: '#1e3a8a', c2: '#38bdf8', c3: '#f8fafc', tailW: 24 },
+                // Deep-bodied fish
+                betok_got: { rx: 40, ry: 21, c1: '#065f46', c2: '#34d399', c3: '#a7f3d0', tailW: 16 },
+                mujair_kali: { rx: 44, ry: 22, c1: '#1f2937', c2: '#6b7280', c3: '#d1d5db', tailW: 18 },
+                sepat_sawah: { rx: 42, ry: 23, c1: '#0f766e', c2: '#2dd4bf', c3: '#ccfbf1', tailW: 16 },
+                nila_waduk: { rx: 46, ry: 23, c1: '#be123c', c2: '#fb7185', c3: '#ffe4e6', tailW: 18 },
+                tawes_waduk: { rx: 46, ry: 22, c1: '#475569', c2: '#e2e8f0', c3: '#f8fafc', tailW: 20 },
+                ikan_mas_babon: { rx: 50, ry: 25, c1: '#b45309', c2: '#f59e0b', c3: '#fef08a', tailW: 20 },
+                bawal_waduk: { rx: 44, ry: 28, c1: '#334155', c2: '#94a3b8', c3: '#fb7185', tailW: 18 },
+                gurame_waduk: { rx: 48, ry: 28, c1: '#3f6212', c2: '#65a30d', c3: '#d9f99d', tailW: 18 },
+                sepat_rawa_id: { rx: 42, ry: 23, c1: '#065f46', c2: '#10b981', c3: '#a7f3d0', tailW: 16 },
+                betok_rawa_id: { rx: 40, ry: 21, c1: '#14532d', c2: '#4ade80', c3: '#dcfce7', tailW: 16 },
+                tamakang_rawa: { rx: 45, ry: 26, c1: '#115e59', c2: '#14b8a6', c3: '#99f6e4', tailW: 18 },
+                kakap_merah: { rx: 50, ry: 23, c1: '#9f1239', c2: '#f43f5e', c3: '#fecdd3', tailW: 20 }
+            };
+
+            const sc = shapeConfigs[fishId] || { rx: 44, ry: 18, c1: '#0284c7', c2: '#38bdf8', c3: '#e0f2fe', tailW: 18 };
+            const grad = fCtx.createLinearGradient(0, -sc.ry, 0, sc.ry);
+            grad.addColorStop(0, sc.c1);
+            grad.addColorStop(0.55, sc.c2);
+            grad.addColorStop(1, sc.c3);
+
+            // Tail fin
+            fCtx.fillStyle = sc.c1;
+            fCtx.beginPath();
+            fCtx.moveTo(-sc.rx + 6, 0);
+            fCtx.lineTo(-sc.rx - sc.tailW, -sc.ry * 0.85);
+            fCtx.lineTo(-sc.rx - sc.tailW * 0.55, 0);
+            fCtx.lineTo(-sc.rx - sc.tailW, sc.ry * 0.85);
+            fCtx.closePath();
+            fCtx.fill();
+
+            // Dorsal fin
+            fCtx.beginPath();
+            fCtx.moveTo(-8, -sc.ry + 2);
+            fCtx.lineTo(4, -sc.ry - 14);
+            fCtx.lineTo(18, -sc.ry + 3);
+            fCtx.closePath();
+            fCtx.fill();
+
+            // Main body
+            fCtx.fillStyle = grad;
+            fCtx.beginPath();
+            fCtx.ellipse(2, 0, sc.rx, sc.ry, 0, 0, Math.PI * 2);
+            fCtx.fill();
+
+            // Hampala vertical black bar accent
+            if (fishId === 'hampala_kali') {
+                fCtx.fillStyle = '#1c1917';
+                fCtx.fillRect(-3, -sc.ry + 2, 7, sc.ry * 1.7);
+            }
+
+            // Eye
+            fCtx.fillStyle = '#fef08a';
+            fCtx.beginPath(); fCtx.arc(sc.rx * 0.65, -sc.ry * 0.22, 4.5, 0, Math.PI * 2); fCtx.fill();
+            fCtx.fillStyle = '#090d16';
+            fCtx.beginPath(); fCtx.arc(sc.rx * 0.67, -sc.ry * 0.22, 2.3, 0, Math.PI * 2); fCtx.fill();
+
+            fCtx.restore();
+        }
+
+        /**
+         * ============================================================================
+         * 6. TOKO UPGRADE & EMBER KOLEKSI MODAL RENDERERS
+         * ============================================================================
+         */
+        function openShopModal(tab = GameState.shopTab) {
+            GameState.shopTab = tab;
+            const stNum = GameState.savedData.currentStage;
+            const cfg = getStageCfg(stNum);
+            const stState = getStageState(stNum);
+
+            els.shopTitle.textContent = `Toko Perlengkapan ${cfg.name}`;
+            els.shopSubtitle.textContent = `Koin & perlengkapan khusus Stage ${stNum} (terpisah dari stage lain)`;
+            els.shopBalanceLabel.textContent = `Saldo ${cfg.coinUnit}`;
+            els.shopBalanceValue.textContent = `${stState.coins.toLocaleString('id-ID')} ${cfg.coinUnit}`;
+
+            if (tab === 'rods') {
+                els.tabShopRods.className = 'py-2.5 px-3 rounded-xl font-extrabold text-xs sm:text-sm bg-sky-500/20 text-sky-300 border border-sky-400/50 transition cursor-pointer';
+                els.tabShopBaits.className = 'py-2.5 px-3 rounded-xl font-extrabold text-xs sm:text-sm bg-slate-800/70 text-slate-400 border border-slate-700/70 hover:text-slate-200 transition cursor-pointer';
+            } else {
+                els.tabShopBaits.className = 'py-2.5 px-3 rounded-xl font-extrabold text-xs sm:text-sm bg-emerald-500/20 text-emerald-300 border border-emerald-400/50 transition cursor-pointer';
+                els.tabShopRods.className = 'py-2.5 px-3 rounded-xl font-extrabold text-xs sm:text-sm bg-slate-800/70 text-slate-400 border border-slate-700/70 hover:text-slate-200 transition cursor-pointer';
+            }
+
+            els.shopItemsList.innerHTML = '';
+
+            if (tab === 'rods') {
+                cfg.rods.forEach((rod, idx) => {
+                    const isUnlocked = stState.unlockedRods.includes(idx);
+                    const isEquipped = stState.equippedRod === idx;
+                    const canAfford = stState.coins >= rod.price;
+                    const card = document.createElement('div');
+                    card.className = `p-4 rounded-2xl border transition ${isEquipped ? 'bg-sky-950/35 border-sky-400/70 shadow-lg' : 'bg-slate-950/75 border-slate-800'}`;
+
+                    let btnHtml = '';
+                    if (isEquipped) {
+                        btnHtml = `<span class="px-3.5 py-2 rounded-xl bg-sky-500/20 border border-sky-400/50 text-sky-300 font-black text-xs">DIPAKAI</span>`;
+                    } else if (isUnlocked) {
+                        btnHtml = `<button data-equip-rod="${idx}" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-xs border border-slate-600 transition cursor-pointer">PAKAI</button>`;
+                    } else {
+                        btnHtml = `<button data-buy-rod="${idx}" ${canAfford ? '' : 'disabled'} class="px-4 py-2 rounded-xl font-black text-xs transition ${canAfford ? 'bg-amber-400 hover:bg-amber-300 text-slate-950 shadow-[0_3px_0_#92400e] cursor-pointer' : 'bg-slate-800/60 text-slate-500 border border-slate-800 cursor-not-allowed'}">${rod.price} Koin</button>`;
+                    }
+
+                    const senarPct = Math.round(100 / rod.drainMult);
+                    card.innerHTML = `
+                        <div class="flex items-start justify-between gap-3">
+                            <div class="flex-1">
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2 py-0.5 rounded-md bg-slate-800 text-slate-300 font-mono text-[10px] font-bold">LV.${rod.level}</span>
+                                    <h4 class="font-black text-sm sm:text-base text-white">${rod.name}</h4>
+                                </div>
+                                <p class="text-xs text-slate-400 mt-1 leading-relaxed">${rod.desc}</p>
+                                <div class="flex flex-wrap items-center gap-2 mt-2.5 text-[11px] font-bold">
+                                    <span class="px-2.5 py-0.5 rounded-lg bg-sky-500/15 text-sky-300 border border-sky-500/30">Power Tap: ${rod.powerMult}x</span>
+                                    <span class="px-2.5 py-0.5 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Ketahanan Senar: ${senarPct}%</span>
+                                </div>
+                            </div>
+                            <div class="shrink-0 self-center">${btnHtml}</div>
+                        </div>
+                    `;
+                    els.shopItemsList.appendChild(card);
+                });
+            } else {
+                cfg.baits.forEach((bait, idx) => {
+                    const isUnlocked = stState.unlockedBaits.includes(idx);
+                    const isEquipped = stState.equippedBait === idx;
+                    const canAfford = stState.coins >= bait.price;
+                    const card = document.createElement('div');
+                    card.className = `p-4 rounded-2xl border transition ${isEquipped ? 'bg-emerald-950/30 border-emerald-400/70 shadow-lg' : 'bg-slate-950/75 border-slate-800'}`;
+
+                    let btnHtml = '';
+                    if (isEquipped) {
+                        btnHtml = `<span class="px-3.5 py-2 rounded-xl bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 font-black text-xs">DIPAKAI</span>`;
+                    } else if (isUnlocked) {
+                        btnHtml = `<button data-equip-bait="${idx}" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-xs border border-slate-600 transition cursor-pointer">PAKAI</button>`;
+                    } else {
+                        btnHtml = `<button data-buy-bait="${idx}" ${canAfford ? '' : 'disabled'} class="px-4 py-2 rounded-xl font-black text-xs transition ${canAfford ? 'bg-amber-400 hover:bg-amber-300 text-slate-950 shadow-[0_3px_0_#92400e] cursor-pointer' : 'bg-slate-800/60 text-slate-500 border border-slate-800 cursor-not-allowed'}">${bait.price} Koin</button>`;
+                    }
+
+                    card.innerHTML = `
+                        <div class="flex items-start justify-between gap-3">
+                            <div class="flex-1">
+                                <h4 class="font-black text-sm sm:text-base text-white">${bait.name}</h4>
+                                <p class="text-xs text-slate-400 mt-1 leading-relaxed">${bait.desc}</p>
+                                <div class="flex flex-wrap items-center gap-2 mt-2.5 text-[11px] font-bold">
+                                    <span class="px-2.5 py-0.5 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-500/30">Tunggu: ${bait.waitRange[0]}-${bait.waitRange[1]} dtk</span>
+                                    <span class="px-2.5 py-0.5 rounded-lg bg-rose-500/15 text-rose-300 border border-rose-500/30">Peluang Boss: ${bait.bossMult}x</span>
+                                </div>
+                            </div>
+                            <div class="shrink-0 self-center">${btnHtml}</div>
+                        </div>
+                    `;
+                    els.shopItemsList.appendChild(card);
+                });
+            }
+
+            els.shopItemsList.querySelectorAll('[data-buy-rod]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const idx = Number(btn.getAttribute('data-buy-rod'));
+                    const rod = cfg.rods[idx];
+                    if (rod && stState.coins >= rod.price && !stState.unlockedRods.includes(idx)) {
+                        stState.coins -= rod.price;
+                        stState.unlockedRods.push(idx);
+                        stState.equippedRod = idx;
+                        sfx.playUpgradeBuy();
+                        writeSaveData();
+                        openShopModal('rods');
+                    }
+                });
+            });
+
+            els.shopItemsList.querySelectorAll('[data-equip-rod]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    stState.equippedRod = Number(btn.getAttribute('data-equip-rod'));
+                    sfx.playReelTap(0.9);
+                    writeSaveData();
+                    openShopModal('rods');
+                });
+            });
+
+            els.shopItemsList.querySelectorAll('[data-buy-bait]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const idx = Number(btn.getAttribute('data-buy-bait'));
+                    const bait = cfg.baits[idx];
+                    if (bait && stState.coins >= bait.price && !stState.unlockedBaits.includes(idx)) {
+                        stState.coins -= bait.price;
+                        stState.unlockedBaits.push(idx);
+                        stState.equippedBait = idx;
+                        sfx.playUpgradeBuy();
+                        writeSaveData();
+                        openShopModal('baits');
+                    }
+                });
+            });
+
+            els.shopItemsList.querySelectorAll('[data-equip-bait]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    stState.equippedBait = Number(btn.getAttribute('data-equip-bait'));
+                    sfx.playReelTap(0.9);
+                    writeSaveData();
+                    openShopModal('baits');
+                });
+            });
+
+            els.shopModal.classList.remove('hidden');
+        }
+
+        function openBucketModal(stageTab = GameState.bucketTab) {
+            GameState.bucketTab = stageTab;
+            const cfg = getStageCfg(stageTab);
+            const stState = getStageState(stageTab);
+
+            // Render 5 stage tabs
+            els.bucketStageTabs.innerHTML = '';
+            [1, 2, 3, 4, 5].forEach(s => {
+                const sCfg = getStageCfg(s);
+                const caughtCnt = sCfg.fish.filter(f => (GameState.savedData.species[f.id]?.count || 0) > 0).length;
+                const active = s === stageTab;
+                const btn = document.createElement('button');
+                btn.className = active
+                    ? 'px-3 py-2 rounded-xl font-extrabold text-xs bg-sky-500/25 text-sky-200 border border-sky-400/60 shrink-0 transition cursor-pointer'
+                    : 'px-3 py-2 rounded-xl font-bold text-xs bg-slate-800/75 text-slate-400 border border-slate-700/70 hover:text-slate-200 shrink-0 transition cursor-pointer';
+                btn.textContent = `${sCfg.shortNav} (${caughtCnt}/${sCfg.fish.length})`;
+                btn.addEventListener('click', () => openBucketModal(s));
+                els.bucketStageTabs.appendChild(btn);
+            });
+
+            // Show Jawara banner if stage completed
+            if (stState.completed) {
+                els.bucketBannerTitle.textContent = cfg.jawaraTitle;
+                els.bucketJawaraBanner.classList.remove('hidden');
+            } else {
+                els.bucketJawaraBanner.classList.add('hidden');
+            }
+
+            els.bucketList.innerHTML = '';
+            const weighted = getWeightedFishList(stageTab);
+            const totalW = weighted.reduce((s, x) => s + x.effectiveWeight, 0);
+
+            weighted.forEach(fish => {
+                const rec = GameState.savedData.species[fish.id];
+                const isCaught = rec && rec.count > 0;
+                const pct = ((fish.effectiveWeight / totalW) * 100).toFixed(1);
+
+                const card = document.createElement('div');
+                card.className = `flex items-center gap-3.5 p-3 rounded-2xl border ${isCaught ? 'bg-slate-950/90 border-slate-700/80' : 'bg-slate-950/40 border-slate-800/60 opacity-65'}`;
+
+                const miniCanvas = document.createElement('canvas');
+                miniCanvas.width = 96;
+                miniCanvas.height = 68;
+                miniCanvas.className = 'w-20 h-14 rounded-xl bg-slate-900 border border-slate-800 shrink-0';
+                if (isCaught) {
+                    drawFishArtwork(miniCanvas.getContext('2d'), fish.id, 96, 68, fish.tier === 'boss');
+                } else {
+                    const mCtx = miniCanvas.getContext('2d');
+                    mCtx.fillStyle = '#334155';
+                    mCtx.font = '900 22px Inter, sans-serif';
+                    mCtx.textAlign = 'center';
+                    mCtx.textBaseline = 'middle';
+                    mCtx.fillText('?', 48, 34);
+                }
+
+                const infoDiv = document.createElement('div');
+                infoDiv.className = 'flex-1 min-w-0';
+                infoDiv.innerHTML = `
+                    <div class="flex items-center justify-between gap-2">
+                        <h4 class="font-black text-xs sm:text-sm truncate ${isCaught ? 'text-white' : 'text-slate-500'}">${isCaught ? fish.name : '??? (Belum Tertangkap)'}</h4>
+                        <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full border shrink-0 ${fish.rarityColor}">${pct}%</span>
+                    </div>
+                    <p class="text-[11px] sm:text-xs text-slate-400 mt-1">${isCaught ? `Tertangkap: <strong class="text-emerald-300">${rec.count}x</strong> • Rekor: <strong class="text-sky-300">${rec.bestKg.toFixed(2)} kg</strong> • Dasar: <strong class="text-amber-300">${fish.baseCoins} Koin</strong>` : `Hadiah Dasar: ${fish.baseCoins} Koin • Pancing untuk membuka data.`}</p>
+                `;
+
+                card.appendChild(miniCanvas);
+                card.appendChild(infoDiv);
+                els.bucketList.appendChild(card);
+            });
+
+            els.bucketFooterInfo.textContent = `Umpan Stage ${stageTab}: ${getEquippedBait(stageTab).name}`;
+            els.bucketModal.classList.remove('hidden');
+        }
+
+        /**
+         * ============================================================================
+         * 7. 5-STAGE FIRST-PERSON POV SCENE RENDERER
+         * ============================================================================
+         */
+        function resizeCanvas() {
+            if (!els.canvas || !ctx) return;
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            els.canvas.width = window.innerWidth * dpr;
+            els.canvas.height = window.innerHeight * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function spawnSplashParticles(x, y, count) {
+            const st = GameState.savedData.currentStage;
+            const paletteByStage = {
+                1: ['#d6d3d1', '#a8a29e'],
+                2: ['#fde68a', '#d97706'],
+                3: ['#bae6fd', '#e0f2fe'],
+                4: ['#a3e635', '#34d399'],
+                5: ['#bae6fd', '#ffffff']
+            };
+            const cols = paletteByStage[st] || paletteByStage[1];
+            for (let i = 0; i < count; i++) {
+                const angle = -Math.PI * Math.random();
+                const speed = 60 + Math.random() * 185;
+                GameState.particles.push({
+                    x, y,
+                    vx: Math.cos(angle) * speed * (Math.random() > 0.5 ? 1 : -1),
+                    vy: Math.sin(angle) * speed - 42,
+                    life: 1.0,
+                    size: 2 + Math.random() * 3.4,
+                    color: cols[i % cols.length]
+                });
+            }
+        }
+
+        function renderScene(nowMs) {
+            const w = window.innerWidth;
+            const h = window.innerHeight;
+            const time = nowMs * 0.001;
+            const horizonY = h * 0.43;
+            const st = GameState.savedData.currentStage;
+
+            ctx.clearRect(0, 0, w, h);
+
+            if (st === 1) {
+                // =================================================================
+                // STAGE 1: GOT PERUMAHAN PADAT (Genteng Miring Rapat Khas Indonesia)
+                // =================================================================
+                const skyGrad = ctx.createLinearGradient(0, 0, 0, horizonY);
+                skyGrad.addColorStop(0, '#38bdf8');
+                skyGrad.addColorStop(0.6, '#bae6fd');
+                skyGrad.addColorStop(1, '#e0f2fe');
+                ctx.fillStyle = skyGrad;
+                ctx.fillRect(0, 0, w, horizonY + 2);
+
+                // Lapis 1 (Paling belakang): Siluet atap rumah kecil-kecil berdempetan padat
+                const farMiniRoofs = [
+                    { x: -8, w: w * 0.11, h: horizonY * 0.88, color: '#7f1d1d' },
+                    { x: w * 0.09, w: w * 0.10, h: horizonY * 0.92, color: '#9a3412' },
+                    { x: w * 0.18, w: w * 0.12, h: horizonY * 0.85, color: '#831843' },
+                    { x: w * 0.29, w: w * 0.10, h: horizonY * 0.90, color: '#78350f' },
+                    { x: w * 0.38, w: w * 0.11, h: horizonY * 0.94, color: '#991b1b' },
+                    { x: w * 0.48, w: w * 0.10, h: horizonY * 0.87, color: '#9a3412' },
+                    { x: w * 0.57, w: w * 0.12, h: horizonY * 0.91, color: '#7f1d1d' },
+                    { x: w * 0.68, w: w * 0.10, h: horizonY * 0.86, color: '#713f12' },
+                    { x: w * 0.77, w: w * 0.11, h: horizonY * 0.93, color: '#991b1b' },
+                    { x: w * 0.87, w: w * 0.15, h: horizonY * 0.88, color: '#7c2d12' }
+                ];
+                farMiniRoofs.forEach(fr => {
+                    const topY = horizonY - fr.h;
+                    ctx.fillStyle = '#94a3b8';
+                    ctx.fillRect(fr.x, topY + 14, fr.w, fr.h - 14);
+                    ctx.fillStyle = fr.color;
+                    ctx.beginPath();
+                    ctx.moveTo(fr.x - 3, topY + 15);
+                    ctx.lineTo(fr.x + fr.w * 0.25, topY);
+                    ctx.lineTo(fr.x + fr.w * 0.75, topY);
+                    ctx.lineTo(fr.x + fr.w + 3, topY + 15);
+                    ctx.closePath();
+                    ctx.fill();
+                });
+
+                // Lapis 2 (Tengah): Barisan atap rumah kecil-kecil bertumpuk rapat
+                const backRoofs = [
+                    { x: -10, w: w * 0.13, h: horizonY * 0.78, color: '#7f1d1d' },
+                    { x: w * 0.11, w: w * 0.12, h: horizonY * 0.83, color: '#9a3412' },
+                    { x: w * 0.22, w: w * 0.13, h: horizonY * 0.75, color: '#831843' },
+                    { x: w * 0.34, w: w * 0.12, h: horizonY * 0.81, color: '#78350f' },
+                    { x: w * 0.45, w: w * 0.13, h: horizonY * 0.85, color: '#991b1b' },
+                    { x: w * 0.57, w: w * 0.12, h: horizonY * 0.77, color: '#b45309' },
+                    { x: w * 0.68, w: w * 0.13, h: horizonY * 0.82, color: '#7f1d1d' },
+                    { x: w * 0.80, w: w * 0.11, h: horizonY * 0.76, color: '#9a3412' },
+                    { x: w * 0.90, w: w * 0.13, h: horizonY * 0.80, color: '#991b1b' }
+                ];
+                backRoofs.forEach(br => {
+                    const topY = horizonY - br.h;
+                    ctx.fillStyle = '#cbd5e1';
+                    ctx.fillRect(br.x, topY + 18, br.w, br.h - 18);
+                    ctx.fillStyle = br.color;
+                    ctx.beginPath();
+                    ctx.moveTo(br.x - 4, topY + 20);
+                    ctx.lineTo(br.x + br.w * 0.25, topY);
+                    ctx.lineTo(br.x + br.w * 0.75, topY);
+                    ctx.lineTo(br.x + br.w + 4, topY + 20);
+                    ctx.closePath();
+                    ctx.fill();
+                });
+
+                // Lapis 3 (Depan): Deretan 11 rumah petak kecil-kecil menempel rapat dengan genteng miring khas Indonesia
+                const denseHouses = [
+                    { x: -8, w: w * 0.10, h: horizonY * 0.62, wall: '#fef3c7', roof: '#b91c1c', ridge: '#7f1d1d', tilt: -4 },
+                    { x: w * 0.088, w: w * 0.095, h: horizonY * 0.68, wall: '#dcfce7', roof: '#c2410c', ridge: '#7c2d12', tilt: 4 },
+                    { x: w * 0.18, w: w * 0.10, h: horizonY * 0.58, wall: '#e0f2fe', roof: '#991b1b', ridge: '#450a0a', tilt: -3 },
+                    { x: w * 0.278, w: w * 0.092, h: horizonY * 0.66, wall: '#fae8ff', roof: '#b45309', ridge: '#78350f', tilt: 5 },
+                    { x: w * 0.368, w: w * 0.10, h: horizonY * 0.60, wall: '#ffedd5', roof: '#dc2626', ridge: '#7f1d1d', tilt: -4 },
+                    { x: w * 0.466, w: w * 0.095, h: horizonY * 0.70, wall: '#f1f5f9', roof: '#9a3412', ridge: '#431407', tilt: 3 },
+                    { x: w * 0.558, w: w * 0.10, h: horizonY * 0.61, wall: '#fef9c3', roof: '#b91c1c', ridge: '#7f1d1d', tilt: -5 },
+                    { x: w * 0.656, w: w * 0.092, h: horizonY * 0.67, wall: '#e0e7ff', roof: '#c2410c', ridge: '#7c2d12', tilt: 4 },
+                    { x: w * 0.746, w: w * 0.098, h: horizonY * 0.59, wall: '#dcfce7', roof: '#991b1b', ridge: '#450a0a', tilt: -3 },
+                    { x: w * 0.842, w: w * 0.092, h: horizonY * 0.65, wall: '#ffedd5', roof: '#b45309', ridge: '#78350f', tilt: 4 },
+                    { x: w * 0.932, w: w * 0.09, h: horizonY * 0.61, wall: '#fef3c7', roof: '#dc2626', ridge: '#7f1d1d', tilt: -4 }
+                ];
+
+                denseHouses.forEach((hs, idx) => {
+                    const topY = horizonY - hs.h;
+                    const roofH = 20;
+
+                    // Dinding rumah kecil berdempetan
+                    ctx.fillStyle = hs.wall;
+                    ctx.fillRect(hs.x, topY + roofH - 2, hs.w + 2, hs.h - roofH + 2);
+
+                    // Garis batas tembok antar rumah petak
+                    ctx.strokeStyle = 'rgba(71, 85, 105, 0.42)';
+                    ctx.lineWidth = 1.2;
+                    ctx.strokeRect(hs.x, topY + roofH - 2, hs.w, hs.h - roofH + 2);
+
+                    // Genteng miring limasan / pelana khas perumahan Indonesia
+                    ctx.fillStyle = hs.roof;
+                    ctx.beginPath();
+                    ctx.moveTo(hs.x - 4, topY + roofH);
+                    ctx.lineTo(hs.x + hs.w * 0.22 + hs.tilt, topY);
+                    ctx.lineTo(hs.x + hs.w * 0.78 + hs.tilt, topY + 2.5);
+                    ctx.lineTo(hs.x + hs.w + 4, topY + roofH);
+                    ctx.closePath();
+                    ctx.fill();
+
+                    // Bubungan genteng (nok atap)
+                    ctx.strokeStyle = hs.ridge;
+                    ctx.lineWidth = 2.4;
+                    ctx.beginPath();
+                    ctx.moveTo(hs.x + hs.w * 0.22 + hs.tilt, topY + 1);
+                    ctx.lineTo(hs.x + hs.w * 0.78 + hs.tilt, topY + 3.5);
+                    ctx.stroke();
+
+                    // Tekstur garis-garis genteng miring
+                    ctx.strokeStyle = 'rgba(0, 0, 0, 0.2)';
+                    ctx.lineWidth = 0.9;
+                    for (let gx = hs.x + 4; gx < hs.x + hs.w - 3; gx += 5.5) {
+                        ctx.beginPath();
+                        ctx.moveTo(gx + hs.tilt * 0.5, topY + 3);
+                        ctx.lineTo(gx, topY + roofH);
+                        ctx.stroke();
+                    }
+
+                    // Antena TV senggol di beberapa atap
+                    if (idx % 3 === 1) {
+                        const antX = hs.x + hs.w * 0.5;
+                        ctx.strokeStyle = '#334155';
+                        ctx.lineWidth = 1.4;
+                        ctx.beginPath();
+                        ctx.moveTo(antX, topY + 2);
+                        ctx.lineTo(antX, topY - 14);
+                        ctx.moveTo(antX - 7, topY - 11);
+                        ctx.lineTo(antX + 7, topY - 11);
+                        ctx.moveTo(antX - 5, topY - 8);
+                        ctx.lineTo(antX + 5, topY - 8);
+                        ctx.stroke();
+                    }
+
+                    // Jendela kecil & pintu kayu rapat
+                    const winY = topY + roofH + 8;
+                    ctx.fillStyle = '#1e293b';
+                    ctx.fillRect(hs.x + hs.w * 0.14, winY, hs.w * 0.26, 14);
+                    ctx.strokeStyle = '#f8fafc';
+                    ctx.lineWidth = 0.9;
+                    ctx.strokeRect(hs.x + hs.w * 0.14, winY, hs.w * 0.26, 14);
+
+                    // Pintu rumah petak
+                    ctx.fillStyle = '#78350f';
+                    ctx.fillRect(hs.x + hs.w * 0.56, winY + 1, hs.w * 0.28, hs.h - roofH - 9);
+
+                    // Kanopi teras seng/asbes miring
+                    ctx.fillStyle = '#64748b';
+                    ctx.beginPath();
+                    ctx.moveTo(hs.x + 1, winY - 2);
+                    ctx.lineTo(hs.x + hs.w - 1, winY - 2);
+                    ctx.lineTo(hs.x + hs.w + 2, winY + 3);
+                    ctx.lineTo(hs.x - 2, winY + 3);
+                    ctx.closePath();
+                    ctx.fill();
+                });
+
+                // Tiang listrik beton & kabel semrawut khas gang komplek Indonesia
+                const poles = [w * 0.27, w * 0.74];
+                poles.forEach(px => {
+                    ctx.fillStyle = '#94a3b8';
+                    ctx.fillRect(px - 3, horizonY * 0.12, 6, horizonY * 0.88);
+                    ctx.fillStyle = '#475569';
+                    ctx.fillRect(px - 10, horizonY * 0.22, 20, 3);
+                });
+                ctx.strokeStyle = 'rgba(15, 23, 42, 0.75)';
+                ctx.lineWidth = 1.3;
+                [0.22, 0.26].forEach((ky, kIdx) => {
+                    const y0 = horizonY * ky;
+                    ctx.beginPath();
+                    ctx.moveTo(0, y0 + 6);
+                    ctx.quadraticCurveTo(poles[0] * 0.5, y0 + 18 + kIdx * 4, poles[0], y0);
+                    ctx.quadraticCurveTo((poles[0] + poles[1]) * 0.5, y0 + 22 + kIdx * 5, poles[1], y0);
+                    ctx.quadraticCurveTo((poles[1] + w) * 0.5, y0 + 16 + kIdx * 4, w, y0 + 4);
+                    ctx.stroke();
+                });
+
+                // Concrete Ditch Wall across & sides
+                ctx.fillStyle = '#57534e';
+                ctx.fillRect(0, horizonY - 10, w, 24);
+                ctx.fillStyle = '#44403c';
+                ctx.fillRect(0, horizonY + 14, w, 16);
+
+                // Murky dark grey-brown ditch water
+                const ditchWaterGrad = ctx.createLinearGradient(0, horizonY + 28, 0, h);
+                ditchWaterGrad.addColorStop(0, '#3f3f46');
+                ditchWaterGrad.addColorStop(0.4, '#27272a');
+                ditchWaterGrad.addColorStop(1, '#18181b');
+                ctx.fillStyle = ditchWaterGrad;
+                ctx.fillRect(0, horizonY + 28, w, h - horizonY);
+
+                // Small ditch ripples & moss patches
+                ctx.lineWidth = 1.4;
+                for (let i = 1; i <= 11; i++) {
+                    const ratio = i / 11;
+                    const wy = horizonY + 34 + Math.pow(ratio, 1.3) * (h * 0.42);
+                    ctx.strokeStyle = `rgba(161, 161, 170, ${0.08 + ratio * 0.14})`;
+                    ctx.beginPath();
+                    for (let x = 0; x <= w; x += 24) {
+                        const off = Math.sin(x * 0.02 + time * 1.4 + i) * (1.2 + ratio * 2.2);
+                        if (x === 0) ctx.moveTo(x, wy + off);
+                        else ctx.lineTo(x, wy + off);
+                    }
+                    ctx.stroke();
+                }
+
+                // Side concrete walls & wild grass tufts
+                ctx.fillStyle = '#57534e';
+                ctx.beginPath(); ctx.moveTo(0, horizonY + 20); ctx.lineTo(w * 0.14, h); ctx.lineTo(0, h); ctx.closePath(); ctx.fill();
+                ctx.beginPath(); ctx.moveTo(w, horizonY + 20); ctx.lineTo(w * 0.86, h); ctx.lineTo(w, h); ctx.closePath(); ctx.fill();
+
+                for (let g = 0; g < 10; g++) {
+                    const isLeft = g < 5;
+                    const idx = g % 5;
+                    const gx = isLeft ? (10 + idx * 14) : (w - 10 - idx * 14);
+                    const gy = horizonY + 45 + idx * 52;
+                    ctx.strokeStyle = '#65a30d';
+                    ctx.lineWidth = 3;
+                    ctx.beginPath();
+                    ctx.moveTo(gx, gy);
+                    ctx.lineTo(gx + Math.sin(time * 2 + g) * 5, gy - 20);
+                    ctx.stroke();
+                }
+            } else if (st === 2) {
+                // =================================================================
+                // STAGE 2: KALI DEKAT SAWAH (Sawah Hijau Bertingkat & Kali Coklat)
+                // =================================================================
+                const skyGrad = ctx.createLinearGradient(0, 0, 0, horizonY);
+                skyGrad.addColorStop(0, '#0284c7');
+                skyGrad.addColorStop(0.6, '#7dd3fc');
+                skyGrad.addColorStop(1, '#fef9c3');
+                ctx.fillStyle = skyGrad;
+                ctx.fillRect(0, 0, w, horizonY + 2);
+
+                // Distant mountains & terraced green rice fields
+                ctx.fillStyle = '#15803d';
+                ctx.beginPath();
+                ctx.moveTo(0, horizonY);
+                ctx.quadraticCurveTo(w * 0.3, horizonY - 48, w * 0.65, horizonY - 22);
+                ctx.quadraticCurveTo(w * 0.85, horizonY - 42, w, horizonY - 15);
+                ctx.lineTo(w, horizonY);
+                ctx.closePath();
+                ctx.fill();
+
+                // Rice paddy terraces
+                ctx.fillStyle = '#65a30d';
+                ctx.fillRect(0, horizonY - 18, w, 24);
+                ctx.strokeStyle = '#3f6212';
+                ctx.lineWidth = 2.5;
+                ctx.beginPath(); ctx.moveTo(0, horizonY - 8); ctx.lineTo(w, horizonY - 12); ctx.stroke();
+
+                // Small bamboo rice field hut (Gubuk Sawah)
+                const hutX = w * 0.78;
+                const hutY = horizonY - 38;
+                ctx.fillStyle = '#78350f';
+                ctx.fillRect(hutX, hutY + 14, 38, 22);
+                ctx.fillStyle = '#92400e';
+                ctx.beginPath();
+                ctx.moveTo(hutX - 8, hutY + 15);
+                ctx.lineTo(hutX + 19, hutY);
+                ctx.lineTo(hutX + 46, hutY + 15);
+                ctx.closePath();
+                ctx.fill();
+
+                // Clear brownish river water
+                const kaliGrad = ctx.createLinearGradient(0, horizonY + 4, 0, h);
+                kaliGrad.addColorStop(0, '#92400e');
+                kaliGrad.addColorStop(0.4, '#78350f');
+                kaliGrad.addColorStop(1, '#451a03');
+                ctx.fillStyle = kaliGrad;
+                ctx.fillRect(0, horizonY + 4, w, h - horizonY);
+
+                // Flowing river ripples
+                ctx.lineWidth = 1.5;
+                for (let i = 1; i <= 13; i++) {
+                    const ratio = i / 13;
+                    const wy = horizonY + 12 + Math.pow(ratio, 1.32) * (h * 0.45);
+                    ctx.strokeStyle = `rgba(253, 224, 71, ${0.10 + ratio * 0.14})`;
+                    ctx.beginPath();
+                    for (let x = 0; x <= w; x += 24) {
+                        const off = Math.sin(x * 0.018 + time * (2.3 + ratio) + i) * (2 + ratio * 3.8);
+                        if (x === 0) ctx.moveTo(x, wy + off);
+                        else ctx.lineTo(x, wy + off);
+                    }
+                    ctx.stroke();
+                }
+
+                // Riverbank stones
+                [
+                    { x: 0.08, y: 0.56, rx: 22, ry: 11 },
+                    { x: 0.14, y: 0.62, rx: 16, ry: 8 },
+                    { x: 0.89, y: 0.58, rx: 24, ry: 12 },
+                    { x: 0.83, y: 0.64, rx: 15, ry: 7 }
+                ].forEach(stObj => {
+                    ctx.fillStyle = '#57534e';
+                    ctx.beginPath(); ctx.ellipse(stObj.x * w, stObj.y * h, stObj.rx, stObj.ry, 0, 0, Math.PI * 2); ctx.fill();
+                });
+            } else if (st === 3) {
+                // =================================================================
+                // STAGE 3: WADUK LUAS (Perbukitan, Keramba Apung & Air Biru-Hijau)
+                // =================================================================
+                const skyGrad = ctx.createLinearGradient(0, 0, 0, horizonY);
+                skyGrad.addColorStop(0, '#0369a1');
+                skyGrad.addColorStop(0.55, '#38bdf8');
+                skyGrad.addColorStop(1, '#bae6fd');
+                ctx.fillStyle = skyGrad;
+                ctx.fillRect(0, 0, w, horizonY + 2);
+
+                // Reservoir hills
+                ctx.fillStyle = '#1e3a2f';
+                ctx.beginPath();
+                ctx.moveTo(0, horizonY);
+                ctx.quadraticCurveTo(w * 0.25, horizonY - 58, w * 0.52, horizonY - 26);
+                ctx.quadraticCurveTo(w * 0.8, horizonY - 64, w, horizonY - 24);
+                ctx.lineTo(w, horizonY);
+                ctx.closePath();
+                ctx.fill();
+
+                // Wide teal-blue reservoir water
+                const wadukGrad = ctx.createLinearGradient(0, horizonY, 0, h);
+                wadukGrad.addColorStop(0, '#0e7490');
+                wadukGrad.addColorStop(0.4, '#155e75');
+                wadukGrad.addColorStop(1, '#083344');
+                ctx.fillStyle = wadukGrad;
+                ctx.fillRect(0, horizonY, w, h - horizonY);
+
+                // Floating fish cages (Keramba Jaring Apung) in distance
+                const kerambaX = w * 0.22;
+                const kerambaY = horizonY + 26;
+                ctx.fillStyle = '#78350f';
+                ctx.fillRect(kerambaX, kerambaY, 96, 14);
+                ctx.fillStyle = '#f8fafc';
+                ctx.fillRect(kerambaX + 18, kerambaY - 12, 24, 12);
+
+                // Gentle reservoir waves
+                ctx.lineWidth = 1.5;
+                for (let i = 1; i <= 14; i++) {
+                    const ratio = i / 14;
+                    const wy = horizonY + Math.pow(ratio, 1.35) * (h * 0.45);
+                    ctx.strokeStyle = `rgba(103, 232, 249, ${0.08 + ratio * 0.14})`;
+                    ctx.beginPath();
+                    for (let x = 0; x <= w; x += 26) {
+                        const off = Math.sin(x * 0.015 + time * 1.7 + i) * (1.8 + ratio * 3.5);
+                        if (x === 0) ctx.moveTo(x, wy + off);
+                        else ctx.lineTo(x, wy + off);
+                    }
+                    ctx.stroke();
+                }
+            } else if (st === 4) {
+                // =================================================================
+                // STAGE 4: RAWA HIJAU INDONESIA (Teratai, Bakau & Kunang-Kunang)
+                // =================================================================
+                const skyGrad = ctx.createLinearGradient(0, 0, 0, horizonY);
+                skyGrad.addColorStop(0, '#03130c');
+                skyGrad.addColorStop(0.55, '#0b2e1e');
+                skyGrad.addColorStop(1, '#194d33');
+                ctx.fillStyle = skyGrad;
+                ctx.fillRect(0, 0, w, horizonY + 2);
+
+                // Swamp mangrove trees & hanging vines
+                ctx.fillStyle = '#061a11';
+                [
+                    { x: w * 0.09, tw: 26, r: 70 },
+                    { x: w * 0.26, tw: 18, r: 52 },
+                    { x: w * 0.75, tw: 22, r: 60 },
+                    { x: w * 0.91, tw: 28, r: 76 }
+                ].forEach((tr, idx) => {
+                    ctx.fillRect(tr.x - tr.tw / 2, horizonY * 0.22, tr.tw, horizonY * 0.82);
+                    ctx.beginPath(); ctx.arc(tr.x, horizonY * 0.24, tr.r, 0, Math.PI * 2); ctx.fill();
+                    ctx.strokeStyle = '#092618';
+                    ctx.lineWidth = 2.4;
+                    for (let v = -2; v <= 2; v++) {
+                        const vx = tr.x + v * (tr.r * 0.34);
+                        const sway = Math.sin(time * 1.4 + idx + v) * 6;
+                        ctx.beginPath();
+                        ctx.moveTo(vx, horizonY * 0.32);
+                        ctx.quadraticCurveTo(vx + sway, horizonY * 0.55, vx + sway * 1.3, horizonY * 0.78);
+                        ctx.stroke();
+                    }
+                });
+
+                // Calm dark-green Indonesian swamp water
+                const swampGrad = ctx.createLinearGradient(0, horizonY, 0, h);
+                swampGrad.addColorStop(0, '#14532d');
+                swampGrad.addColorStop(0.4, '#0d3b20');
+                swampGrad.addColorStop(1, '#041a0e');
+                ctx.fillStyle = swampGrad;
+                ctx.fillRect(0, horizonY, w, h - horizonY);
+
+                // Lily pads & lotus flowers
+                [
+                    { x: 0.16, y: 0.54, r: 22, flower: true },
+                    { x: 0.25, y: 0.60, r: 16, flower: false },
+                    { x: 0.82, y: 0.55, r: 24, flower: true },
+                    { x: 0.73, y: 0.65, r: 18, flower: false }
+                ].forEach((lp, idx) => {
+                    const lx = lp.x * w + Math.sin(time * 0.9 + idx) * 4;
+                    const ly = lp.y * h + Math.cos(time * 1.1 + idx) * 2;
+                    ctx.fillStyle = '#15803d';
+                    ctx.beginPath(); ctx.arc(lx, ly, lp.r, 0.25, Math.PI * 1.85); ctx.lineTo(lx, ly); ctx.closePath(); ctx.fill();
+                    if (lp.flower) {
+                        ctx.fillStyle = '#f472b6';
+                        ctx.beginPath(); ctx.arc(lx, ly - 3, 6, 0, Math.PI * 2); ctx.fill();
+                    }
+                });
+
+                // Fireflies
+                GameState.fireflies.forEach(ff => {
+                    const fx = ((ff.x + Math.sin(time * ff.speed + ff.phase) * 0.04 + 1) % 1) * w;
+                    const fy = (ff.y + Math.cos(time * (ff.speed * 1.3) + ff.phase) * 0.03) * h;
+                    const pulse = 0.25 + 0.75 * Math.abs(Math.sin(time * 2.4 + ff.phase));
+                    ctx.fillStyle = `rgba(190, 242, 100, ${pulse * 0.35})`;
+                    ctx.beginPath(); ctx.arc(fx, fy, 7, 0, Math.PI * 2); ctx.fill();
+                    ctx.fillStyle = `rgba(254, 240, 138, ${pulse})`;
+                    ctx.beginPath(); ctx.arc(fx, fy, 2.2, 0, Math.PI * 2); ctx.fill();
+                });
+            } else {
+                // =================================================================
+                // STAGE 5: TENGAH LAUT (Lautan Dalam, Ombak & Burung Camar)
+                // =================================================================
+                const skyGrad = ctx.createLinearGradient(0, 0, 0, horizonY);
+                skyGrad.addColorStop(0, '#0c4a6e');
+                skyGrad.addColorStop(0.55, '#0284c7');
+                skyGrad.addColorStop(1, '#7dd3fc');
+                ctx.fillStyle = skyGrad;
+                ctx.fillRect(0, 0, w, horizonY + 2);
+
+                // Sun & seagulls
+                const sunX = w * 0.78;
+                const sunY = horizonY * 0.36;
+                ctx.fillStyle = '#fef9c3';
+                ctx.beginPath(); ctx.arc(sunX, sunY, 24, 0, Math.PI * 2); ctx.fill();
+
+                ctx.strokeStyle = '#f8fafc';
+                ctx.lineWidth = 2;
+                GameState.seagulls.forEach(sg => {
+                    const gx = ((sg.x + time * sg.speed) % 1) * w;
+                    const gy = (sg.y + Math.sin(time * 2.5 + sg.phase) * 0.015) * h;
+                    const flap = Math.sin(time * 6 + sg.phase) * 5;
+                    ctx.beginPath();
+                    ctx.moveTo(gx - 9, gy + flap);
+                    ctx.quadraticCurveTo(gx - 4, gy - 5, gx, gy);
+                    ctx.quadraticCurveTo(gx + 4, gy - 5, gx + 9, gy + flap);
+                    ctx.stroke();
+                });
+
+                // Deep open ocean water
+                const seaGrad = ctx.createLinearGradient(0, horizonY, 0, h);
+                seaGrad.addColorStop(0, '#0369a1');
+                seaGrad.addColorStop(0.35, '#1e3a8a');
+                seaGrad.addColorStop(1, '#0f172a');
+                ctx.fillStyle = seaGrad;
+                ctx.fillRect(0, horizonY, w, h - horizonY);
+
+                ctx.lineWidth = 1.8;
+                for (let i = 1; i <= 15; i++) {
+                    const ratio = i / 15;
+                    const wy = horizonY + Math.pow(ratio, 1.32) * (h * 0.46);
+                    ctx.strokeStyle = `rgba(186, 230, 253, ${0.10 + ratio * 0.18})`;
+                    ctx.beginPath();
+                    for (let x = 0; x <= w; x += 24) {
+                        const off = Math.sin(x * 0.015 + time * (2.1 + ratio) + i) * (2.5 + ratio * 5.2);
+                        if (x === 0) ctx.moveTo(x, wy + off);
+                        else ctx.lineTo(x, wy + off);
+                    }
+                    ctx.stroke();
+                }
+            }
+
+            // Gentle sway (stationary on ground for S1/S2/S3, boat sway for S4/S5)
+            const swayY = (st >= 4) ? Math.sin(time * 1.9) * (st === 5 ? 4.5 : 2.6) : 0;
+            const swayX = (st >= 4) ? Math.cos(time * 1.4) * 2.5 : 0;
+
+            // Rod Base & Tip Coordinates
+            const rodBaseX = w * 0.68 + swayX;
+            const rodBaseY = h * 0.94 + swayY;
+            let rodTipX = w * 0.52 + swayX * 0.6;
+            let rodTipY = h * 0.36 + swayY * 0.8;
+            let rodBendY = 0;
+
+            if (GameState.phase === 'BITING') {
+                rodBendY = 34 + Math.sin(time * 36) * 6;
+                rodTipX += Math.cos(time * 32) * 5;
+            } else if (GameState.phase === 'REELING') {
+                const tension = 54 + (100 - GameState.reelProgress) * 0.42;
+                rodBendY = tension + Math.sin(time * 24) * 3.5 - GameState.rodRecoil * 18;
+            } else if (GameState.phase === 'IDLE') {
+                rodTipY += Math.sin(time * 1.9) * 4;
+            }
+            rodTipY += rodBendY;
+
+            // Fishing Line & Floating Bobber
+            if (GameState.phase !== 'IDLE') {
+                let targetX = GameState.bobberPos.x * w;
+                let targetY = GameState.bobberPos.y * h;
+
+                if (GameState.phase === 'CASTING') {
+                    const p = GameState.castAnimProgress;
+                    targetX = rodTipX + (targetX - rodTipX) * p;
+                    targetY = rodTipY + (targetY - rodTipY) * p - Math.sin(p * Math.PI) * 110;
+                } else if (GameState.phase === 'WAITING') {
+                    targetY += Math.sin(time * 3.5) * 3.5;
+                } else if (GameState.phase === 'BITING') {
+                    targetY += 12 + Math.sin(time * 36) * 6;
+                    targetX += Math.cos(time * 32) * 9;
+                } else if (GameState.phase === 'REELING') {
+                    const rf = GameState.reelProgress / 100;
+                    targetX = targetX + (w * 0.5 - targetX) * (rf * 0.45) + Math.sin(time * 18) * 24;
+                    targetY = targetY + (h * 0.72 - targetY) * (rf * 0.55) + Math.cos(time * 15) * 8;
+                }
+
+                if (GameState.phase !== 'CASTING') {
+                    const rippleR = 12 + ((time * 24) % 28);
+                    const rippleA = Math.max(0, 0.45 - ((time * 24) % 28) / 62);
+                    ctx.strokeStyle = `rgba(255, 255, 255, ${rippleA})`;
+                    ctx.lineWidth = 1.6;
+                    ctx.beginPath();
+                    ctx.ellipse(targetX, targetY + 4, rippleR, rippleR * 0.36, 0, 0, Math.PI * 2);
+                    ctx.stroke();
+                }
+
+                // Aura Boss di permukaan air saat bertarung melawan boss!
+                if ((GameState.phase === 'REELING' || GameState.phase === 'BITING') && GameState.currentFish && GameState.currentFish.tier === 'boss') {
+                    const bossId = GameState.currentFish.id;
+                    const auraMap = {
+                        gabus_got_mutan: 'rgba(244, 63, 94, 0.55)',
+                        hampala_kali: 'rgba(245, 158, 11, 0.55)',
+                        arapaima_waduk: 'rgba(239, 68, 68, 0.6)',
+                        buaya_muara_id: 'rgba(16, 185, 129, 0.6)',
+                        ikan_pantat: 'rgba(236, 72, 153, 0.68)'
+                    };
+                    const aCol = auraMap[bossId] || 'rgba(251, 191, 36, 0.6)';
+                    const pulseR = 34 + Math.sin(time * 8) * 10;
+
+                    const waterAura = ctx.createRadialGradient(targetX, targetY, 4, targetX, targetY, pulseR * 1.4);
+                    waterAura.addColorStop(0, 'rgba(254, 240, 138, 0.75)');
+                    waterAura.addColorStop(0.5, aCol);
+                    waterAura.addColorStop(1, 'rgba(0, 0, 0, 0)');
+                    ctx.fillStyle = waterAura;
+                    ctx.beginPath();
+                    ctx.ellipse(targetX, targetY, pulseR * 1.4, pulseR * 0.58, 0, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.strokeStyle = '#fef08a';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.ellipse(targetX, targetY, pulseR, pulseR * 0.4, 0, 0, Math.PI * 2);
+                    ctx.stroke();
+                }
+
+                ctx.strokeStyle = GameState.phase === 'REELING' ? 'rgba(253, 224, 71, 0.92)' : 'rgba(241, 245, 249, 0.8)';
+                ctx.lineWidth = GameState.phase === 'REELING' ? 2.2 : 1.4;
+                ctx.beginPath();
+                ctx.moveTo(rodTipX, rodTipY);
+                if (GameState.phase === 'REELING' || GameState.phase === 'BITING') {
+                    ctx.lineTo(targetX, targetY);
+                } else {
+                    ctx.quadraticCurveTo((rodTipX + targetX) * 0.5, Math.max(rodTipY, targetY) + 22, targetX, targetY);
+                }
+                ctx.stroke();
+
+                ctx.fillStyle = '#ef4444';
+                ctx.beginPath(); ctx.arc(targetX, targetY - 2, 6, Math.PI, 0); ctx.fill();
+                ctx.fillStyle = '#f8fafc';
+                ctx.beginPath(); ctx.arc(targetX, targetY - 2, 6, 0, Math.PI); ctx.fill();
+            }
+
+            // Foreground Edge per Stage (Concrete Curb / Grass Bank / Wooden Pier / Sampan / Ship Bow)
+            const edgeY = h * 0.83 + swayY;
+            if (st === 1) {
+                // Paving block & concrete curb
+                ctx.fillStyle = '#57534e';
+                ctx.fillRect(0, edgeY, w, h - edgeY);
+                ctx.fillStyle = '#78716c';
+                ctx.fillRect(0, edgeY - 8, w, 14);
+            } else if (st === 2) {
+                // Grassy riverbank edge
+                ctx.fillStyle = '#365314';
+                ctx.fillRect(0, edgeY, w, h - edgeY);
+                ctx.fillStyle = '#4d7c0f';
+                ctx.fillRect(0, edgeY - 6, w, 12);
+            } else if (st === 3) {
+                // Wooden reservoir pier planks
+                ctx.fillStyle = '#451a03';
+                ctx.fillRect(0, edgeY, w, h - edgeY);
+                ctx.fillStyle = '#78350f';
+                ctx.fillRect(0, edgeY - 8, w, 14);
+            } else if (st === 4) {
+                // Mossy wooden swamp sampan bow
+                ctx.fillStyle = '#111a14';
+                ctx.beginPath();
+                ctx.moveTo(0, h); ctx.lineTo(0, edgeY + 18);
+                ctx.quadraticCurveTo(w * 0.5, edgeY - 12, w, edgeY + 18);
+                ctx.lineTo(w, h); ctx.closePath(); ctx.fill();
+
+                ctx.strokeStyle = '#365314'; ctx.lineWidth = 20; ctx.lineCap = 'round';
+                ctx.beginPath(); ctx.moveTo(-10, edgeY + 20); ctx.quadraticCurveTo(w * 0.5, edgeY - 14, w + 10, edgeY + 20); ctx.stroke();
+            } else {
+                // Ocean wooden ship bow
+                ctx.fillStyle = '#1e130c';
+                ctx.beginPath();
+                ctx.moveTo(0, h); ctx.lineTo(0, edgeY + 18);
+                ctx.quadraticCurveTo(w * 0.5, edgeY - 14, w, edgeY + 18);
+                ctx.lineTo(w, h); ctx.closePath(); ctx.fill();
+
+                ctx.strokeStyle = '#78350f'; ctx.lineWidth = 22; ctx.lineCap = 'round';
+                ctx.beginPath(); ctx.moveTo(-10, edgeY + 22); ctx.quadraticCurveTo(w * 0.5, edgeY - 16, w + 10, edgeY + 22); ctx.stroke();
+            }
+
+            // First-Person Fishing Rod
+            const activeRod = getEquippedRod();
+            const rodCtrlX = (rodBaseX + rodTipX) * 0.52 - 18;
+            const rodCtrlY = (rodBaseY + rodTipY) * 0.45 - rodBendY * 0.35;
+
+            ctx.strokeStyle = '#090d16';
+            ctx.lineWidth = 11 + activeRod.level * 0.6;
+            ctx.lineCap = 'round';
+            ctx.beginPath(); ctx.moveTo(rodBaseX, rodBaseY); ctx.quadraticCurveTo(rodCtrlX, rodCtrlY, rodTipX, rodTipY); ctx.stroke();
+
+            const rodGrad = ctx.createLinearGradient(rodBaseX, rodBaseY, rodTipX, rodTipY);
+            rodGrad.addColorStop(0, activeRod.colors[0]);
+            rodGrad.addColorStop(0.32, activeRod.colors[1]);
+            rodGrad.addColorStop(0.82, activeRod.colors[2]);
+            rodGrad.addColorStop(1, activeRod.colors[3]);
+            ctx.strokeStyle = rodGrad;
+            ctx.lineWidth = 6.5 + activeRod.level * 0.45;
+            ctx.beginPath(); ctx.moveTo(rodBaseX, rodBaseY); ctx.quadraticCurveTo(rodCtrlX, rodCtrlY, rodTipX, rodTipY); ctx.stroke();
+
+            [0.35, 0.58, 0.80, 0.97].forEach(t => {
+                const gx = (1 - t) * (1 - t) * rodBaseX + 2 * (1 - t) * t * rodCtrlX + t * t * rodTipX;
+                const gy = (1 - t) * (1 - t) * rodBaseY + 2 * (1 - t) * t * rodCtrlY + t * t * rodTipY;
+                ctx.fillStyle = '#f1f5f9';
+                ctx.beginPath(); ctx.arc(gx - 3, gy, 3.2 - t * 1.1, 0, Math.PI * 2); ctx.fill();
+            });
+
+            // Splash particles
+            for (let i = GameState.particles.length - 1; i >= 0; i--) {
+                const pt = GameState.particles[i];
+                ctx.fillStyle = pt.color;
+                ctx.globalAlpha = Math.max(0, pt.life);
+                ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2); ctx.fill();
+            }
+            ctx.globalAlpha = 1.0;
+        }
+
+        /**
+         * ============================================================================
+         * 8. MAIN LOOP & INITIALIZATION ON DOM READY
+         * ============================================================================
+         */
+        function mainLoop(nowMs) {
+            const dt = Math.min(0.05, (nowMs - GameState.lastFrameTime) / 1000);
+            GameState.lastFrameTime = nowMs;
+
+            if (GameState.rodRecoil > 0) {
+                GameState.rodRecoil = Math.max(0, GameState.rodRecoil - dt * 5.5);
+            }
+
+            if (GameState.phase === 'CASTING') {
+                GameState.castAnimProgress += dt * 2.4;
+                if (GameState.castAnimProgress >= 1) {
+                    GameState.castAnimProgress = 1;
+                    spawnSplashParticles(GameState.bobberPos.x * window.innerWidth, GameState.bobberPos.y * window.innerHeight, 12);
+                    setGamePhase('WAITING');
+                }
+            } else if (GameState.phase === 'WAITING') {
+                GameState.waitTimer -= dt;
+                if (GameState.waitTimer <= 0) triggerBite();
+            } else if (GameState.phase === 'BITING') {
+                GameState.strikeTimer -= dt;
+                els.strikeTimerBar.style.width = `${Math.max(0, (GameState.strikeTimer / GameState.maxStrikeWindow) * 100)}%`;
+                if (GameState.strikeTimer <= 0) handleFishEscaped('Terlambat menekan STRIKE! Ikan kabur...');
+            } else if (GameState.phase === 'REELING' && GameState.currentFish) {
+                const rod = getEquippedRod();
+                const fish = GameState.currentFish;
+                GameState.reelDuration += dt;
+
+                // 1. Fisika Panah Kecil Pemain (Tahan = akselerasi ke kanan, Lepas = turun ke kiri)
+                const accelRight = 155 + rod.level * 14;
+                const gravityLeft = 128;
+                if (GameState.isHoldingReel) {
+                    GameState.playerArrowVel += accelRight * dt;
+                } else {
+                    GameState.playerArrowVel -= gravityLeft * dt;
+                }
+                GameState.playerArrowVel *= Math.pow(0.06, dt);
+                GameState.playerArrowPos += GameState.playerArrowVel * dt;
+
+                if (GameState.playerArrowPos < 3) {
+                    GameState.playerArrowPos = 3;
+                    GameState.playerArrowVel = Math.max(0, GameState.playerArrowVel * -0.2);
+                } else if (GameState.playerArrowPos > 97) {
+                    GameState.playerArrowPos = 97;
+                    GameState.playerArrowVel = Math.min(0, GameState.playerArrowVel * -0.2);
+                }
+
+                // 2. Perilaku Kotak Bar Ikan (Bergerak agresif saat bertenaga, diam/pelan saat lelah)
+                GameState.fishBehaviorTimer -= dt;
+                const halfW = GameState.fishBoxWidth / 2;
+                const minCenter = halfW + 2;
+                const maxCenter = 98 - halfW;
+
+                if (GameState.fishBehaviorTimer <= 0) {
+                    GameState.fishIsTired = !GameState.fishIsTired;
+                    if (GameState.fishIsTired) {
+                        // Fase Lelah: diam atau merayap sangat pelan selama 1.3 - 2.1 detik
+                        GameState.fishBehaviorTimer = 1.35 + Math.random() * 0.75;
+                        GameState.fishTargetPos = Math.max(minCenter, Math.min(maxCenter, GameState.fishBoxPos + (Math.random() - 0.5) * 8));
+                    } else {
+                        // Fase Agresif: melesat lincah ke posisi baru
+                        GameState.fishBehaviorTimer = 1.2 + Math.random() * 1.1;
+                        GameState.fishTargetPos = minCenter + Math.random() * (maxCenter - minCenter);
+                    }
+                }
+
+                // Jika agresif dan sudah mendekati target, langsung pilih arah baru agar terus bergerak aktif
+                if (!GameState.fishIsTired && Math.abs(GameState.fishTargetPos - GameState.fishBoxPos) < 3) {
+                    GameState.fishTargetPos = minCenter + Math.random() * (maxCenter - minCenter);
+                }
+
+                const aggroSpeedByTier = { common: 26, uncommon: 36, rare: 48, boss: 60 };
+                const moveSpeed = GameState.fishIsTired ? 3.5 : (aggroSpeedByTier[fish.tier] || 34);
+                const diff = GameState.fishTargetPos - GameState.fishBoxPos;
+                if (Math.abs(diff) > 0.3) {
+                    GameState.fishBoxPos += Math.sign(diff) * Math.min(Math.abs(diff), moveSpeed * dt);
+                }
+
+                // 3. Cek apakah panah pemain berada di dalam kotak bar ikan
+                const isInsideBox = Math.abs(GameState.playerArrowPos - GameState.fishBoxPos) <= halfW;
+                if (isInsideBox) {
+                    const fillRate = (14.5 + rod.powerMult * 5.2) * (GameState.fishIsTired ? 1.25 : 1.0);
+                    GameState.reelProgress = Math.min(100, GameState.reelProgress + fillRate * dt);
+                    GameState.rodRecoil = 0.65;
+
+                    GameState.reelTickSoundTimer -= dt;
+                    if (GameState.reelTickSoundTimer <= 0) {
+                        sfx.playReelTap(GameState.reelProgress / 100);
+                        GameState.reelTickSoundTimer = 0.14;
+                        spawnSplashParticles(GameState.bobberPos.x * window.innerWidth, GameState.bobberPos.y * window.innerHeight, 4);
+                    }
+                } else {
+                    const drainRate = (fish.drainPerSec * 0.52) * rod.drainMult;
+                    GameState.reelProgress -= drainRate * dt;
+                }
+
+                updateReelUI();
+
+                if (GameState.reelProgress >= 100) {
+                    completeCatch();
+                } else if (GameState.reelProgress <= 0) {
+                    handleFishEscaped(`${fish.name} berhasil lepas dari kail!`);
+                }
+            }
+
+            for (let i = GameState.particles.length - 1; i >= 0; i--) {
+                const pt = GameState.particles[i];
+                pt.x += pt.vx * dt;
+                pt.y += pt.vy * dt;
+                pt.vy += 420 * dt;
+                pt.life -= dt * 1.8;
+                if (pt.life <= 0) GameState.particles.splice(i, 1);
+            }
+
+            renderScene(nowMs);
+            requestAnimationFrame(mainLoop);
+        }
+
+        function initApp() {
+            els = {
+                wrapper: document.getElementById('game-wrapper'),
+                canvas: document.getElementById('povCanvas'),
+                hudCoinLabel: document.getElementById('hud-coin-label'),
+                hudCoins: document.getElementById('hud-coins'),
+                hudTotalCaught: document.getElementById('hud-total-caught'),
+                hudSpeciesCount: document.getElementById('hud-species-count'),
+                hudSpeciesTotal: document.getElementById('hud-species-total'),
+                hudRodName: document.getElementById('hud-rod-name'),
+                hudBaitName: document.getElementById('hud-bait-name'),
+                stageNavBar: document.getElementById('stage-nav-bar'),
+                btnCast: document.getElementById('btn-cast'),
+                btnCancel: document.getElementById('btn-cancel'),
+                btnStrike: document.getElementById('btn-strike'),
+                btnReel: document.getElementById('btn-reel'),
+                strikeContainer: document.getElementById('strike-container'),
+                strikeTimerBar: document.getElementById('strike-timer-bar'),
+                reelHud: document.getElementById('reel-hud'),
+                reelIntensityLabel: document.getElementById('reel-intensity-label'),
+                reelStateBadge: document.getElementById('reel-state-badge'),
+                fishZoneBox: document.getElementById('fish-zone-box'),
+                playerArrowMarker: document.getElementById('player-arrow-marker'),
+                reelProgressFill: document.getElementById('reel-progress-fill'),
+                controlHint: document.getElementById('control-hint'),
+                resultModal: document.getElementById('result-modal'),
+                resultBadge: document.getElementById('result-badge'),
+                resultTitle: document.getElementById('result-title'),
+                resultSubtitle: document.getElementById('result-subtitle'),
+                resultWeight: document.getElementById('result-weight'),
+                resultTaps: document.getElementById('result-taps'),
+                resultCoins: document.getElementById('result-coins'),
+                resultDesc: document.getElementById('result-desc'),
+                resultPreviewBox: document.getElementById('result-preview-box'),
+                btnContinue: document.getElementById('btn-continue'),
+                shopModal: document.getElementById('shop-modal'),
+                shopTitle: document.getElementById('shop-title'),
+                shopSubtitle: document.getElementById('shop-subtitle'),
+                shopBalanceLabel: document.getElementById('shop-balance-label'),
+                shopBalanceValue: document.getElementById('shop-balance-value'),
+                tabShopRods: document.getElementById('tab-shop-rods'),
+                tabShopBaits: document.getElementById('tab-shop-baits'),
+                shopItemsList: document.getElementById('shop-items-list'),
+                bucketModal: document.getElementById('bucket-modal'),
+                bucketStageTabs: document.getElementById('bucket-stage-tabs'),
+                bucketJawaraBanner: document.getElementById('bucket-jawara-banner'),
+                bucketBannerTitle: document.getElementById('bucket-banner-title'),
+                bucketList: document.getElementById('bucket-list'),
+                bucketFooterInfo: document.getElementById('bucket-footer-info'),
+                jawaraModal: document.getElementById('jawara-modal'),
+                jawaraPill: document.getElementById('jawara-pill'),
+                jawaraTitle: document.getElementById('jawara-title'),
+                jawaraDesc: document.getElementById('jawara-desc'),
+                jawaraTotalFish: document.getElementById('jawara-total-fish'),
+                jawaraCoinsLabel: document.getElementById('jawara-coins-label'),
+                jawaraTotalCoins: document.getElementById('jawara-total-coins'),
+                btnGoNextStage: document.getElementById('btn-go-next-stage')
+            };
+            ctx = els.canvas.getContext('2d');
+
+            // Controls & Interactions
+            els.btnCast.addEventListener('click', startCast);
+            els.btnCancel.addEventListener('click', () => {
+                if (GameState.phase === 'WAITING') {
+                    sfx.playReelTap(0.2);
+                    setGamePhase('IDLE');
+                }
+            });
+            els.btnStrike.addEventListener('click', confirmStrike);
+
+            // Kontrol Tahan & Lepas (Hold & Release) untuk mengarahkan panah ke kotak ikan
+            els.btnReel.addEventListener('pointerdown', (e) => {
+                e.preventDefault();
+                setReelHolding(true);
+            });
+            els.canvas.addEventListener('pointerdown', (e) => {
+                if (GameState.phase === 'REELING') {
+                    e.preventDefault();
+                    setReelHolding(true);
+                } else if (GameState.phase === 'BITING') {
+                    confirmStrike();
+                }
+            });
+            window.addEventListener('pointerup', () => setReelHolding(false));
+            window.addEventListener('pointercancel', () => setReelHolding(false));
+            window.addEventListener('blur', () => setReelHolding(false));
+
+            window.addEventListener('keydown', (e) => {
+                if (e.code === 'Space' || e.code === 'Enter') {
+                    if (!els.jawaraModal.classList.contains('hidden')) {
+                        e.preventDefault();
+                        els.jawaraModal.classList.add('hidden');
+                        return;
+                    }
+                    const startScreenEl = document.getElementById('start-screen');
+                    if (startScreenEl && !startScreenEl.classList.contains('hidden')) {
+                        e.preventDefault();
+                        document.getElementById('btn-start-game').click();
+                        return;
+                    }
+                    if (!els.resultModal.classList.contains('hidden')) {
+                        e.preventDefault();
+                        els.btnContinue.click();
+                        return;
+                    }
+                    if (!els.shopModal.classList.contains('hidden') || !els.bucketModal.classList.contains('hidden')) return;
+                    e.preventDefault();
+                    if (GameState.phase === 'IDLE') startCast();
+                    else if (GameState.phase === 'BITING') confirmStrike();
+                    else if (GameState.phase === 'REELING') setReelHolding(true);
+                }
+            });
+            window.addEventListener('keyup', (e) => {
+                if (e.code === 'Space' || e.code === 'Enter') {
+                    setReelHolding(false);
+                }
+            });
+
+            els.btnContinue.addEventListener('click', () => {
+                els.resultModal.classList.add('hidden');
+                setGamePhase('IDLE');
+                if (GameState.pendingCelebrationStage > 0) {
+                    const stToCelebrate = GameState.pendingCelebrationStage;
+                    GameState.pendingCelebrationStage = 0;
+                    showCelebrationModal(stToCelebrate);
+                }
+            });
+
+            document.getElementById('btn-open-shop').addEventListener('click', () => openShopModal(GameState.shopTab));
+            document.getElementById('btn-close-shop').addEventListener('click', () => els.shopModal.classList.add('hidden'));
+            els.tabShopRods.addEventListener('click', () => openShopModal('rods'));
+            els.tabShopBaits.addEventListener('click', () => openShopModal('baits'));
+
+            document.getElementById('btn-open-bucket').addEventListener('click', () => openBucketModal(GameState.savedData.currentStage));
+            document.getElementById('btn-close-bucket').addEventListener('click', () => els.bucketModal.classList.add('hidden'));
+            document.getElementById('btn-view-jawara').addEventListener('click', () => {
+                els.bucketModal.classList.add('hidden');
+                showCelebrationModal(GameState.bucketTab);
+            });
+
+            els.btnGoNextStage.addEventListener('click', () => {
+                els.jawaraModal.classList.add('hidden');
+                const nextSt = GameState.activeCelebrationStage < 5 ? GameState.activeCelebrationStage + 1 : 1;
+                switchStage(nextSt);
+            });
+            document.getElementById('btn-close-jawara').addEventListener('click', () => els.jawaraModal.classList.add('hidden'));
+
+            document.getElementById('btn-reset-data').addEventListener('click', () => {
+                GameState.savedData = {
+                    totalCaught: 0,
+                    currentStage: 1,
+                    unlockedStages: [1],
+                    species: {},
+                    stages: createDefaultStageStateMap()
+                };
+                writeSaveData();
+                setGamePhase('IDLE');
+                openBucketModal(1);
+            });
+
+            document.getElementById('btn-toggle-sound').addEventListener('click', () => {
+                sfx.enabled = !sfx.enabled;
+                document.getElementById('icon-sound-on').classList.toggle('hidden', !sfx.enabled);
+                document.getElementById('icon-sound-off').classList.toggle('hidden', sfx.enabled);
+                if (sfx.enabled) sfx.playReelTap(0.7);
+            });
+
+            const startScreen = document.getElementById('start-screen');
+            const btnStartGame = document.getElementById('btn-start-game');
+            if (btnStartGame && startScreen) {
+                btnStartGame.addEventListener('click', () => {
+                    sfx.init();
+                    sfx.playCatchSuccess(false);
+                    startScreen.style.transition = 'opacity 0.35s ease, transform 0.35s ease';
+                    startScreen.style.opacity = '0';
+                    startScreen.style.transform = 'scale(1.04)';
+                    setTimeout(() => {
+                        startScreen.classList.add('hidden');
+                        resizeCanvas();
+                    }, 340);
+                });
+            }
+
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+            loadSaveData();
+            setGamePhase('IDLE');
+            requestAnimationFrame(mainLoop);
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initApp);
+        } else {
+            initApp();
+        }
+    </script>
+</body>
+</html>
